@@ -1,25 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Coffee to Water Ratio Calculator: Grams, Cups &amp; Tbsp</title>
-  <meta name="description" content="Free coffee to water ratio calculator for pour over, French press, drip, espresso, and cold brew. Get exact grams, tablespoons, and water volume instantly." />
-  <link rel="canonical" href="https://mycoffeeratio.com/" />
+  <meta name="description" content="Free coffee to water ratio calculator for pour over, French press, drip, espresso, and cold brew. Get exact grams, tablespoons, and water volume instantly.">
+  <link rel="canonical" href="https://mycoffeeratio.com/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+    html { scroll-behavior: smooth; }
+  </style>
 </head>
-<body class="min-h-screen bg-stone-50 text-stone-900 antialiased">
-  <main class="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center px-6 py-16 text-center">
-    <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-amber-700">mycoffeeratio.com</p>
-    <h1 class="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
-      Coffee to Water Ratio Calculator
-    </h1>
-    <p class="mt-4 max-w-xl text-base text-stone-600">
-      Hello from mycoffeeratio.com — our barista-tested coffee to water ratio calculator for pour over, French press, drip, espresso, and cold brew is launching here soon.
-    </p>
-    <span class="mt-6 inline-flex items-center rounded-full bg-amber-100 px-3.5 py-1 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-600/20">
-      Live on mycoffeeratio.com · Launching Soon
-    </span>
+<body class="bg-stone-50 text-stone-900 antialiased">
+
+  <!-- Top bar -->
+  <header class="border-b border-stone-200 bg-white/80">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="/" class="font-bold text-lg tracking-tight">☕ MyCoffeeRatio</a>
+      <span class="text-xs sm:text-sm text-stone-500">Free · No signup</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: title + subtitle + main button, calculator in the first screen -->
+    <section class="max-w-6xl mx-auto px-4 pt-6 pb-10 lg:pt-14 grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+
+      <div class="lg:pt-6">
+        <p class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-100 rounded-full px-3 py-1 mb-4">Barista-tested ratios</p>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Coffee to Water Ratio Calculator</h1>
+        <p class="mt-3 text-base sm:text-xl text-stone-600 leading-relaxed">
+          Get the exact grams of coffee, tablespoons, and water for pour over, French press, drip, espresso, and cold brew — in 3 seconds. No scale? Use tablespoons and cups.
+        </p>
+        <a href="#calculator" class="mt-5 inline-flex items-center gap-2 bg-amber-700 hover:bg-amber-800 text-white font-semibold text-lg rounded-xl px-6 py-3 shadow-sm transition">
+          Calculate My Ratio <span aria-hidden="true">↓</span>
+        </a>
+        <ul class="mt-6 hidden sm:grid grid-cols-3 gap-2 text-sm text-stone-600">
+          <li>✓ 7 brew methods</li>
+          <li>✓ Grams, oz, cups &amp; tbsp</li>
+          <li>✓ Works both ways</li>
+        </ul>
+      </div>
+
+      <!-- CALCULATOR -->
+      <div id="calculator" class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6 scroll-mt-4">
+        <h2 class="text-lg font-bold mb-3">1. Choose your brew method</h2>
+        <div id="methods" class="flex flex-wrap gap-2" role="radiogroup" aria-label="Brew method"></div>
+
+        <h2 class="text-lg font-bold mt-6 mb-3">2. Pick a strength</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="strengths" class="flex gap-2" role="radiogroup" aria-label="Strength"></div>
+          <label class="flex items-center gap-1 ml-auto text-sm text-stone-600">
+            Ratio 1 :
+            <input id="ratio" type="number" inputmode="decimal" min="1" max="30" step="0.1" value="16"
+                   class="w-16 border border-stone-300 rounded-lg px-2 py-1.5 text-center font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </label>
+        </div>
+
+        <h2 class="text-lg font-bold mt-6 mb-1">3. Enter coffee <span class="font-normal text-stone-500">or</span> water</h2>
+        <p class="text-sm text-stone-500 mb-3">Type in either box — the other one updates instantly.</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="coffee" class="block text-sm font-medium text-stone-700 mb-1">Coffee</label>
+            <div class="flex">
+              <input id="coffee" type="number" inputmode="decimal" min="0" step="0.1" value="15"
+                     class="w-full min-w-0 border border-stone-300 rounded-l-lg px-3 py-2.5 text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <select id="coffeeUnit" aria-label="Coffee unit" class="w-24 shrink-0 border border-l-0 border-stone-300 rounded-r-lg bg-stone-50 px-2 text-sm">
+                <option value="g">grams</option>
+                <option value="tbsp">tbsp</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="water" id="waterLabel" class="block text-sm font-medium text-stone-700 mb-1">Water</label>
+            <div class="flex">
+              <input id="water" type="number" inputmode="decimal" min="0" step="0.1" value="240"
+                     class="w-full min-w-0 border border-stone-300 rounded-l-lg px-3 py-2.5 text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <select id="waterUnit" aria-label="Water unit" class="w-32 shrink-0 border border-l-0 border-stone-300 rounded-r-lg bg-stone-50 px-2 text-sm">
+                <option value="g">g / ml</option>
+                <option value="oz">fl oz</option>
+                <option value="cup8">mugs (8 oz)</option>
+                <option value="cup5">machine cups (5 oz)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULT -->
+        <div id="result" aria-live="polite" class="mt-5 rounded-xl bg-amber-50 border border-amber-200 p-4">
+          <p class="text-sm font-medium text-amber-900">Your recipe</p>
+          <p id="resultMain" class="mt-1 text-xl sm:text-2xl font-bold text-stone-900">15 g coffee + 240 g water</p>
+          <p id="resultSub" class="mt-1 text-sm text-stone-600">≈ 2.8 tbsp coffee · 8.1 fl oz water · ratio 1:16</p>
+          <p id="methodNote" class="mt-2 text-sm text-amber-900">Pour over: the golden-standard 1:16 gives a balanced, sweet cup.</p>
+        </div>
+        <p class="mt-3 text-xs text-stone-400">1 level tbsp of ground coffee ≈ 5.3 g (varies with grind and roast). 1 g of water = 1 ml.</p>
+      </div>
+    </section>
   </main>
+
+  <footer class="border-t border-stone-200 py-6 text-center text-sm text-stone-500">
+    © 2026 MyCoffeeRatio · Made by a working barista
+  </footer>
+
+  <script>
+    // ---- Data ----
+    const G_PER_TBSP = 5.3;
+    const WATER_UNITS = { g: 1, oz: 29.5735, cup8: 236.588, cup5: 147.868 };
+    const COFFEE_UNITS = { g: 1, tbsp: G_PER_TBSP };
+    const STRENGTH_NAMES = ['Light', 'Standard', 'Strong'];
+
+    const METHODS = {
+      pourover:    { name: 'Pour Over / V60', ratios: [17, 16, 15], coffee: 15, note: 'Pour over: the golden-standard 1:16 gives a balanced, sweet cup.' },
+      drip:        { name: 'Auto Drip',       ratios: [17, 16, 15], coffee: 30, note: 'Auto drip: one 8 oz mug needs about 15 g of coffee at 1:16.' },
+      frenchpress: { name: 'French Press',    ratios: [16, 15, 14], coffee: 30, note: 'French press: use a coarse grind and steep for 4 minutes.' },
+      espresso:    { name: 'Espresso',        ratios: [2.5, 2, 1.5], coffee: 18, yield: true, note: 'Espresso: "water" here means the liquid espresso in your cup (yield), not the water you put in the machine.' },
+      aeropress:   { name: 'AeroPress',       ratios: [15, 13, 11], coffee: 15, note: 'AeroPress: a medium-fine grind and 1–2 minute steep works well.' },
+      coldbrew:    { name: 'Cold Brew Concentrate', ratios: [6, 5, 4], coffee: 100, note: 'Cold brew concentrate: steep 12–18 hours, then dilute about 1:1 with water or milk.' },
+      coldbrewrtd: { name: 'Cold Brew (Ready to Drink)', ratios: [12, 10, 8], coffee: 50, note: 'Ready-to-drink cold brew: steep 12–18 hours and drink as is — no dilution.' }
+    };
+
+    // ---- State ----
+    const state = { method: 'pourover', strength: 1, ratio: 16, coffeeG: 15, waterG: 240, anchor: 'coffee' };
+
+    // ---- Elements ----
+    const $ = id => document.getElementById(id);
+    const el = {
+      methods: $('methods'), strengths: $('strengths'), ratio: $('ratio'),
+      coffee: $('coffee'), coffeeUnit: $('coffeeUnit'), water: $('water'), waterUnit: $('waterUnit'),
+      waterLabel: $('waterLabel'), resultMain: $('resultMain'), resultSub: $('resultSub'), methodNote: $('methodNote')
+    };
+
+    // ---- Helpers ----
+    const fmt = (n, d = 1) => {
+      if (!isFinite(n)) return '';
+      const s = n.toFixed(d);
+      return s.includes('.') ? s.replace(/\.?0+$/, '') : s;
+    };
+    const chipClass = active => 'px-3 py-2 rounded-lg text-sm font-medium border transition ' +
+      (active ? 'bg-amber-700 text-white border-amber-700' : 'bg-white text-stone-700 border-stone-300 hover:border-amber-500');
+
+    function renderChips() {
+      el.methods.innerHTML = '';
+      Object.entries(METHODS).forEach(([key, m]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = m.name;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', key === state.method);
+        b.className = chipClass(key === state.method);
+        b.onclick = () => selectMethod(key);
+        el.methods.appendChild(b);
+      });
+      el.strengths.innerHTML = '';
+      METHODS[state.method].ratios.forEach((r, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = `${STRENGTH_NAMES[i]} 1:${r}`;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', i === state.strength);
+        b.className = chipClass(i === state.strength);
+        b.onclick = () => selectStrength(i);
+        el.strengths.appendChild(b);
+      });
+    }
+
+    function recalc() {
+      if (state.anchor === 'coffee') state.waterG = state.coffeeG * state.ratio;
+      else state.coffeeG = state.waterG / state.ratio;
+    }
+
+    function renderInputs(skip) {
+      const cu = COFFEE_UNITS[el.coffeeUnit.value];
+      const wu = WATER_UNITS[el.waterUnit.value];
+      if (skip !== 'coffee') el.coffee.value = fmt(state.coffeeG / cu, 1);
+      if (skip !== 'water') el.water.value = fmt(state.waterG / wu, el.waterUnit.value.startsWith('cup') ? 2 : 1);
+      if (skip !== 'ratio') el.ratio.value = fmt(state.ratio, 1);
+    }
+
+    function renderResult() {
+      const m = METHODS[state.method];
+      el.waterLabel.textContent = m.yield ? 'Espresso yield (liquid out)' : 'Water';
+      if (!(state.coffeeG > 0) || !(state.waterG > 0) || !(state.ratio > 0)) {
+        el.resultMain.textContent = 'Enter an amount above';
+        el.resultSub.textContent = '';
+      } else {
+        const c = fmt(state.coffeeG, 1), w = fmt(state.waterG, 0);
+        el.resultMain.textContent = m.yield
+          ? `${c} g coffee → ${w} g espresso`
+          : `${c} g coffee + ${w} g water`;
+        const parts = [`≈ ${fmt(state.coffeeG / G_PER_TBSP, 1)} tbsp coffee`];
+        if (!m.yield) {
+          parts.push(`${fmt(state.waterG / WATER_UNITS.oz, 1)} fl oz water`);
+          parts.push(`${fmt(state.waterG / WATER_UNITS.cup8, 2)} mugs (8 oz)`);
+        }
+        parts.push(`ratio 1:${fmt(state.ratio, 1)}`);
+        el.resultSub.textContent = parts.join(' · ');
+      }
+      el.methodNote.textContent = m.note;
+    }
+
+    function update(skip) { recalc(); renderInputs(skip); renderResult(); }
+
+    // ---- Actions ----
+    function selectMethod(key) {
+      state.method = key;
+      state.strength = 1;
+      state.ratio = METHODS[key].ratios[1];
+      state.coffeeG = METHODS[key].coffee;
+      state.anchor = 'coffee';
+      renderChips();
+      update();
+    }
+    function selectStrength(i) {
+      state.strength = i;
+      state.ratio = METHODS[state.method].ratios[i];
+      renderChips();
+      update();
+    }
+
+    el.ratio.addEventListener('input', () => {
+      const v = parseFloat(el.ratio.value);
+      state.ratio = v > 0 ? v : NaN;
+      state.strength = METHODS[state.method].ratios.indexOf(v);
+      renderChips();
+      update('ratio');
+    });
+    el.coffee.addEventListener('input', () => {
+      state.anchor = 'coffee';
+      state.coffeeG = parseFloat(el.coffee.value) * COFFEE_UNITS[el.coffeeUnit.value];
+      update('coffee');
+    });
+    el.water.addEventListener('input', () => {
+      state.anchor = 'water';
+      state.waterG = parseFloat(el.water.value) * WATER_UNITS[el.waterUnit.value];
+      update('water');
+    });
+    el.coffeeUnit.addEventListener('change', () => renderInputs());
+    el.waterUnit.addEventListener('change', () => renderInputs());
+
+    // ---- Init ----
+    renderChips();
+    update();
+  </script>
 </body>
 </html>
