@@ -38,10 +38,10 @@
         <a href="#calculator" class="mt-5 inline-flex items-center gap-2 bg-amber-700 hover:bg-amber-800 text-white font-semibold text-lg rounded-xl px-6 py-3 shadow-sm transition">
           Calculate My Ratio <span aria-hidden="true">↓</span>
         </a>
-        <ul class="mt-6 hidden sm:grid grid-cols-3 gap-2 text-sm text-stone-600">
+        <ul class="mt-6 hidden sm:flex flex-wrap gap-x-5 gap-y-2 text-sm text-stone-600">
           <li>✓ 7 brew methods</li>
           <li>✓ Grams, oz, cups &amp; tbsp</li>
-          <li>✓ Works both ways</li>
+          <li>✓ SCA temp, grind &amp; bloom</li>
         </ul>
       </div>
 
@@ -96,6 +96,41 @@
           <p id="resultSub" class="mt-1 text-sm text-stone-600">≈ 2.8 tbsp coffee · 8.1 fl oz water · ratio 1:16</p>
           <p id="methodNote" class="mt-2 text-sm text-amber-900">Pour over: the golden-standard 1:16 gives a balanced, sweet cup.</p>
         </div>
+        <!-- BARISTA BREW SPEC CARD -->
+        <div id="spec" class="mt-6">
+          <h2 class="text-lg font-bold mb-3">4. Brew it like a barista</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Grind size</p>
+              <p id="specGrind" class="mt-1 font-semibold">Medium-fine</p>
+              <p id="specGrindHint" class="text-sm text-stone-500">like table salt</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Water temp</p>
+              <p id="specTemp" class="mt-1 font-semibold">195–205°F</p>
+              <p id="specTempHint" class="text-sm text-stone-500">90–96°C · just off the boil</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p id="specBloomLabel" class="text-xs font-semibold uppercase tracking-wide text-stone-500">Bloom</p>
+              <p id="specBloom" class="mt-1 font-semibold">30 g water</p>
+              <p id="specBloomHint" class="text-sm text-stone-500">wait 30–45 s</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Total time</p>
+              <p id="specTime" class="mt-1 font-semibold">2:30–3:30</p>
+              <p id="specTimeHint" class="text-sm text-stone-500">including drawdown</p>
+            </div>
+          </div>
+          <p class="mt-4 text-sm font-semibold text-stone-700">Step by step</p>
+          <ol id="specSteps" class="mt-2 space-y-1.5 text-sm text-stone-700 list-decimal pl-5">
+            <li>Bloom with 30 g water and wait 30–45 s.</li>
+            <li>At 0:45, pour in slow spirals up to 144 g.</li>
+            <li>At 1:15, pour up to 240 g total.</li>
+            <li>Let it drain — aim to finish around 2:30–3:30.</li>
+          </ol>
+          <p class="mt-3 text-xs text-stone-400">Based on Specialty Coffee Association (SCA) brewing guidelines. Too sour? Grind finer. Too bitter? Grind coarser.</p>
+        </div>
+
         <p class="mt-3 text-xs text-stone-400">1 level tbsp of ground coffee ≈ 5.3 g (varies with grind and roast). 1 g of water = 1 ml.</p>
       </div>
     </section>
@@ -120,6 +155,102 @@
       aeropress:   { name: 'AeroPress',       ratios: [15, 13, 11], coffee: 15, note: 'AeroPress: a medium-fine grind and 1–2 minute steep works well.' },
       coldbrew:    { name: 'Cold Brew Concentrate', ratios: [6, 5, 4], coffee: 100, note: 'Cold brew concentrate: steep 12–18 hours, then dilute about 1:1 with water or milk.' },
       coldbrewrtd: { name: 'Cold Brew (Ready to Drink)', ratios: [12, 10, 8], coffee: 50, note: 'Ready-to-drink cold brew: steep 12–18 hours and drink as is — no dilution.' }
+    };
+
+    // Barista brew specs (SCA general guidelines). c = coffee g, w = water/yield g
+    const r0 = n => Math.round(n);
+    const bloomAmt = (c, w) => Math.min(r0(c * 2), r0(w * 0.5));
+    const SPECS = {
+      pourover: {
+        grind: ['Medium-fine', 'like table salt'],
+        temp: ['195–205°F', '90–96°C · just off the boil'],
+        bloom: (c, w) => ['Bloom', `${bloomAmt(c, w)} g water`, 'wait 30–45 s'],
+        time: ['2:30–3:30', 'including drawdown'],
+        steps: (c, w) => {
+          const bg = bloomAmt(c, w);
+          const mid = Math.max(bg, r0(w * 0.6));
+          return [
+            `Bloom with ${bg} g water and wait 30–45 s.`,
+            `At 0:45, pour in slow spirals up to ${mid} g.`,
+            `At 1:15, pour up to ${r0(w)} g total.`,
+            `Let it drain — aim to finish around 2:30–3:30.`
+          ];
+        }
+      },
+      drip: {
+        grind: ['Medium', 'like regular sand'],
+        temp: ['195–205°F', '90–96°C · SCA Golden Cup range'],
+        bloom: () => ['Pre-infusion', 'Automatic', 'most SCA brewers pre-wet grounds'],
+        time: ['4–6 min', 'full brew cycle'],
+        steps: (c, w) => [
+          `Fill the reservoir with ${r0(w)} g (${fmt(w / WATER_UNITS.oz, 1)} fl oz) of fresh, filtered water.`,
+          `Add ${fmt(c, 1)} g of medium-ground coffee to a paper filter.`,
+          `Start the brew and stir the carafe once before serving.`
+        ]
+      },
+      frenchpress: {
+        grind: ['Coarse', 'like sea salt or breadcrumbs'],
+        temp: ['195–205°F', '90–96°C · 30 s off the boil'],
+        bloom: (c, w) => ['Bloom', `${bloomAmt(c, w)} g water`, 'stir and wait 30 s'],
+        time: ['4:00', 'steep time'],
+        steps: (c, w) => {
+          const bg = bloomAmt(c, w);
+          return [
+            `Add ${fmt(c, 1)} g coarse coffee and pour ${bg} g water to bloom for 30 s.`,
+            `Pour the rest up to ${r0(w)} g and rest the lid on top without pressing.`,
+            `At 4:00, stir the crust, skim off the foam, and press slowly.`,
+            `Pour right away so the grounds don't over-extract.`
+          ];
+        }
+      },
+      espresso: {
+        grind: ['Fine', 'finer than table salt, near powdered sugar'],
+        temp: ['195–205°F', '90.5–96°C · ~9 bar pressure'],
+        bloom: () => ['Pre-infusion', '3–8 s', 'if your machine supports it'],
+        time: ['25–30 s', 'from pump start'],
+        steps: (c, w) => [
+          `Dose ${fmt(c, 1)} g of fine coffee into the portafilter and tamp level.`,
+          `Pull the shot to ${r0(w)} g of liquid espresso in 25–30 s.`,
+          `Shot too fast or sour? Grind finer. Too slow or bitter? Grind coarser.`
+        ]
+      },
+      aeropress: {
+        grind: ['Medium-fine', 'like table salt'],
+        temp: ['175–205°F', '80–96°C · hotter for light roasts'],
+        bloom: (c, w) => ['Bloom', `${bloomAmt(c, w)} g water`, 'stir and wait 30 s'],
+        time: ['1:30–2:00', 'including 20–30 s press'],
+        steps: (c, w) => {
+          const bg = bloomAmt(c, w);
+          return [
+            `Add ${fmt(c, 1)} g medium-fine coffee and pour ${bg} g water to bloom for 30 s.`,
+            `Pour up to ${r0(w)} g, stir 3 times, and attach the filter cap.`,
+            `At 1:15, press gently for 20–30 s and stop at the hiss.`
+          ];
+        }
+      },
+      coldbrew: {
+        grind: ['Extra-coarse', 'like cracked peppercorns'],
+        temp: ['40–70°F', '4–21°C · cold or room-temp water'],
+        bloom: () => ['Bloom', 'Not needed', 'stir until all grounds are wet'],
+        time: ['12–18 hrs', 'fridge or countertop'],
+        steps: (c, w) => [
+          `Combine ${fmt(c, 1)} g extra-coarse coffee with ${r0(w)} g cold, filtered water.`,
+          `Stir well, cover, and steep for 12–18 hours.`,
+          `Strain through a paper filter or fine mesh.`,
+          `Dilute 1:1 with water or milk over ice. Keeps up to 2 weeks chilled.`
+        ]
+      },
+      coldbrewrtd: {
+        grind: ['Extra-coarse', 'like cracked peppercorns'],
+        temp: ['40–70°F', '4–21°C · cold or room-temp water'],
+        bloom: () => ['Bloom', 'Not needed', 'stir until all grounds are wet'],
+        time: ['12–18 hrs', 'fridge or countertop'],
+        steps: (c, w) => [
+          `Combine ${fmt(c, 1)} g extra-coarse coffee with ${r0(w)} g cold, filtered water.`,
+          `Stir well, cover, and steep for 12–18 hours.`,
+          `Strain and serve straight over ice — no dilution needed.`
+        ]
+      }
     };
 
     // ---- State ----
@@ -200,6 +331,23 @@
         el.resultSub.textContent = parts.join(' · ');
       }
       el.methodNote.textContent = m.note;
+      renderSpec();
+    }
+
+    function renderSpec() {
+      const s = SPECS[state.method];
+      const ok = state.coffeeG > 0 && state.waterG > 0 && state.ratio > 0;
+      const c = ok ? state.coffeeG : METHODS[state.method].coffee;
+      const w = ok ? state.waterG : c * METHODS[state.method].ratios[1];
+      const set = (id, t) => { $(id).textContent = t; };
+      set('specGrind', s.grind[0]); set('specGrindHint', s.grind[1]);
+      set('specTemp', s.temp[0]); set('specTempHint', s.temp[1]);
+      const b = s.bloom(c, w);
+      set('specBloomLabel', b[0]); set('specBloom', b[1]); set('specBloomHint', b[2]);
+      set('specTime', s.time[0]); set('specTimeHint', s.time[1]);
+      const ol = $('specSteps');
+      ol.innerHTML = '';
+      s.steps(c, w).forEach(t => { const li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
     }
 
     function update(skip) { recalc(); renderInputs(skip); renderResult(); }
