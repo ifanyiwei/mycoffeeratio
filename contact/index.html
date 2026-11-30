@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact MyCoffeeRatio — Ratio Questions &amp; Brew Feedback</title>
+  <meta name="description" content="Have a question about a coffee-to-water ratio, spotted a calculation bug, or want to request a new brew method? Email the barista at MyCoffeeRatio here.">
+  <link rel="canonical" href="https://mycoffeeratio.com/contact">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased flex flex-col min-h-screen">
+
+  <header class="border-b border-stone-200 bg-white/90 backdrop-blur-sm sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <a href="/" class="font-bold text-base sm:text-lg tracking-tight shrink-0">☕ MyCoffeeRatio</a>
+      <nav aria-label="Main navigation" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-stone-600 whitespace-nowrap">
+        <a href="/" class="hover:text-amber-800 transition">Calculator</a>
+        <a href="/french-press" class="hover:text-amber-800 transition">French Press</a>
+        <a href="/about" class="hover:text-amber-800 transition">About</a>
+        <a href="/contact" class="text-amber-800 font-semibold">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-3xl mx-auto px-4 py-10 sm:py-14">
+    <p class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-100 rounded-full px-3 py-1 mb-4">Direct Email</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Contact MyCoffeeRatio</h1>
+    <p class="mt-4 text-lg text-stone-600 leading-relaxed">
+      Have a question about dialing in a brew, spotted a bug on your phone, or want to suggest the next dedicated calculator? Send an email straight to Ivan — I read every message between café shifts.
+    </p>
+
+    <div class="mt-8 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-stone-500">Email Address</h2>
+      <div class="mt-2 flex flex-wrap items-center gap-3">
+        <a href="mailto:hello@mycoffeeratio.com" class="text-xl sm:text-2xl font-bold text-amber-800 hover:text-amber-900 underline decoration-amber-400 underline-offset-4">
+          hello@mycoffeeratio.com
+        </a>
+        <button id="copyBtn" type="button" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-stone-50 hover:border-amber-500 text-xs font-semibold text-stone-700 transition">
+          Copy email
+        </button>
+      </div>
+      <p class="mt-3 text-sm text-stone-500">Typical reply time: within 1–2 business days.</p>
+
+      <hr class="my-6 border-stone-200">
+
+      <h2 class="text-lg font-bold text-stone-900">Helpful Things to Include</h2>
+      <ul class="mt-3 space-y-2 text-sm text-stone-700 list-disc pl-5">
+        <li><strong>Brew troubleshooting:</strong> Tell me your brew method (e.g., V60, <a href="/french-press" class="text-amber-800 underline">French press</a>, espresso), roast level, grinder, and whether the cup tastes sour/thin or bitter/dry.</li>
+        <li><strong>New brewer requests:</strong> Let me know which brewer or carafe size you want added to our <a href="/" class="text-amber-800 underline">coffee to water ratio calculator</a> next (Moka pot, Chemex, Clever Dripper, Siphon, etc.).</li>
+        <li><strong>Bug reports:</strong> Mention your device and browser if a unit conversion or button behaves unexpectedly.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white py-8 text-sm text-stone-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 MyCoffeeRatio · Made by a working barista</p>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/" class="hover:text-stone-900 transition">Calculator</a>
+        <a href="/french-press" class="hover:text-stone-900 transition">French Press</a>
+        <a href="/about" class="hover:text-stone-900 transition">About</a>
+        <a href="/privacy" class="hover:text-stone-900 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-stone-900 transition">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('copyBtn');
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText('hello@mycoffeeratio.com').then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy email'; }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>

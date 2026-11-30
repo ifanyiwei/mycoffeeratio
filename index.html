@@ -18,10 +18,15 @@
 <body class="bg-stone-50 text-stone-900 antialiased">
 
   <!-- Top bar -->
-  <header class="border-b border-stone-200 bg-white/80">
-    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-      <a href="/" class="font-bold text-lg tracking-tight">☕ MyCoffeeRatio</a>
-      <span class="text-xs sm:text-sm text-stone-500">Free · No signup</span>
+  <header class="border-b border-stone-200 bg-white/90 backdrop-blur-sm sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <a href="/" class="font-bold text-base sm:text-lg tracking-tight shrink-0">☕ MyCoffeeRatio</a>
+      <nav aria-label="Main navigation" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-stone-600 whitespace-nowrap">
+        <a href="/" class="text-amber-800 font-semibold">Calculator</a>
+        <a href="/french-press" class="hover:text-amber-800 transition">French Press</a>
+        <a href="/about" class="hover:text-amber-800 transition">About</a>
+        <a href="/contact" class="hidden sm:inline hover:text-amber-800 transition">Contact</a>
+      </nav>
     </div>
   </header>
 
@@ -46,7 +51,7 @@
       </div>
 
       <!-- CALCULATOR -->
-      <div id="calculator" class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6 scroll-mt-4">
+      <div id="calculator" class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6 scroll-mt-16">
         <h2 class="text-lg font-bold mb-3">1. Choose your brew method</h2>
         <div id="methods" class="flex flex-wrap gap-2" role="radiogroup" aria-label="Brew method"></div>
 
@@ -93,9 +98,10 @@
         <div id="result" aria-live="polite" class="mt-5 rounded-xl bg-amber-50 border border-amber-200 p-4">
           <p class="text-sm font-medium text-amber-900">Your recipe</p>
           <p id="resultMain" class="mt-1 text-xl sm:text-2xl font-bold text-stone-900">15 g coffee + 240 g water</p>
-          <p id="resultSub" class="mt-1 text-sm text-stone-600">≈ 2.8 tbsp coffee · 8.1 fl oz water · ratio 1:16</p>
+          <p id="resultSub" class="mt-1 text-sm text-stone-600">≈ 2.8 tbsp coffee · 8.1 fl oz water · 1.01 mugs (8 oz) · ratio 1:16</p>
           <p id="methodNote" class="mt-2 text-sm text-amber-900">Pour over: the golden-standard 1:16 gives a balanced, sweet cup.</p>
         </div>
+
         <!-- BARISTA BREW SPEC CARD -->
         <div id="spec" class="mt-6">
           <h2 class="text-lg font-bold mb-3">4. Brew it like a barista</h2>
@@ -134,10 +140,116 @@
         <p class="mt-3 text-xs text-stone-400">1 level tbsp of ground coffee ≈ 5.3 g (varies with grind and roast). 1 g of water = 1 ml.</p>
       </div>
     </section>
+
+    <!-- MODULE 3: Quick Reference Ratio Chart -->
+    <section class="max-w-6xl mx-auto px-4 py-10 border-t border-stone-200">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Coffee to Water Ratio Quick Reference Chart</h2>
+        <p class="mt-2 text-stone-600">
+          Use this standard coffee ratio chart when you want quick gram and tablespoon measurements for a single 8 oz mug (240 ml), two mugs (480 ml), or a full 1-liter batch.
+        </p>
+      </div>
+      <div class="mt-6 overflow-x-auto bg-white rounded-2xl border border-stone-200 shadow-sm">
+        <table class="w-full min-w-[600px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-stone-200 bg-stone-100/80 text-stone-700">
+              <th class="py-3.5 px-4 font-semibold">Brew Method</th>
+              <th class="py-3.5 px-4 font-semibold">Golden Ratio</th>
+              <th class="py-3.5 px-4 font-semibold">1 Mug (240 ml / 8 oz)</th>
+              <th class="py-3.5 px-4 font-semibold">2 Mugs (480 ml / 16 oz)</th>
+              <th class="py-3.5 px-4 font-semibold">1 Liter (1000 ml / 34 oz)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 text-stone-700">
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Pour Over / V60</td>
+              <td class="py-3 px-4">1 : 16</td>
+              <td class="py-3 px-4">15 g (2.8 tbsp)</td>
+              <td class="py-3 px-4">30 g (5.7 tbsp)</td>
+              <td class="py-3 px-4">62.5 g (11.8 tbsp)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Auto Drip Coffee Maker</td>
+              <td class="py-3 px-4">1 : 16</td>
+              <td class="py-3 px-4">15 g (2.8 tbsp)</td>
+              <td class="py-3 px-4">30 g (5.7 tbsp)</td>
+              <td class="py-3 px-4">62.5 g (11.8 tbsp)</td>
+            </tr>
+            <tr class="bg-amber-50/40">
+              <td class="py-3 px-4 font-medium text-stone-900">
+                <a href="/french-press" class="text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-900">French Press</a>
+              </td>
+              <td class="py-3 px-4">1 : 15</td>
+              <td class="py-3 px-4">16 g (3.0 tbsp)</td>
+              <td class="py-3 px-4">32 g (6.0 tbsp)</td>
+              <td class="py-3 px-4">66.7 g (12.6 tbsp)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">AeroPress</td>
+              <td class="py-3 px-4">1 : 13</td>
+              <td class="py-3 px-4">18.5 g (3.5 tbsp)</td>
+              <td class="py-3 px-4">36.9 g (7.0 tbsp)</td>
+              <td class="py-3 px-4">— (single-serve brewer)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Espresso (Dose → Yield)</td>
+              <td class="py-3 px-4">1 : 2</td>
+              <td class="py-3 px-4" colspan="3">18 g fine coffee → 36 g liquid espresso (standard double shot in 25–30 s)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Cold Brew Concentrate</td>
+              <td class="py-3 px-4">1 : 5</td>
+              <td class="py-3 px-4">48 g (9.1 tbsp)</td>
+              <td class="py-3 px-4">96 g (18.1 tbsp)</td>
+              <td class="py-3 px-4">200 g (37.7 tbsp)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Cold Brew (Ready to Drink)</td>
+              <td class="py-3 px-4">1 : 10</td>
+              <td class="py-3 px-4">24 g (4.5 tbsp)</td>
+              <td class="py-3 px-4">48 g (9.1 tbsp)</td>
+              <td class="py-3 px-4">100 g (18.9 tbsp)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE 4: Dedicated Brew Calculators & Barista Info -->
+    <section class="max-w-6xl mx-auto px-4 pb-14">
+      <h2 class="text-2xl font-bold tracking-tight">Dedicated Brew Calculators &amp; Guides</h2>
+      <p class="mt-2 text-stone-600">Need beaker-specific cup markings or immersion steep tips? Jump into our dedicated brewer tools.</p>
+      <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="/french-press" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-amber-800 bg-amber-100 rounded-full px-2.5 py-0.5">Popular Brewer</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">French Press Coffee Ratio Calculator →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Exact grams and tablespoons for 3-cup, 4-cup, 8-cup (34 oz / 1 L), and 12-cup presses, plus a low-sludge 4-minute steep routine.</p>
+        </a>
+        <a href="/about" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-stone-600 bg-stone-100 rounded-full px-2.5 py-0.5">Methodology</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">How Our Barista Ratios Are Tested →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">See how SCA Golden Cup standards and daily bookstore café bar dial-ins shape every default ratio, grind, and temperature on this site.</p>
+        </a>
+        <a href="/contact" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-stone-600 bg-stone-100 rounded-full px-2.5 py-0.5">Ask a Barista</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">Request a Brewer or Dial-In Tip →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Want Moka pot, Chemex, or siphon presets next? Send a note straight to the barista behind MyCoffeeRatio.</p>
+        </a>
+      </div>
+    </section>
   </main>
 
-  <footer class="border-t border-stone-200 py-6 text-center text-sm text-stone-500">
-    © 2026 MyCoffeeRatio · Made by a working barista
+  <footer class="border-t border-stone-200 bg-white py-8 text-sm text-stone-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 MyCoffeeRatio · Made by a working barista</p>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/" class="hover:text-stone-900 transition">Calculator</a>
+        <a href="/french-press" class="hover:text-stone-900 transition">French Press</a>
+        <a href="/about" class="hover:text-stone-900 transition">About</a>
+        <a href="/privacy" class="hover:text-stone-900 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-stone-900 transition">Contact</a>
+      </nav>
+    </div>
   </footer>
 
   <script>

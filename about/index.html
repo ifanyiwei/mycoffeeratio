@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About MyCoffeeRatio — Built by a Working Bookstore Barista</title>
+  <meta name="description" content="Learn how MyCoffeeRatio was built by a working bookstore café barista to give home brewers accurate, SCA-based coffee-to-water ratios without clutter.">
+  <link rel="canonical" href="https://mycoffeeratio.com/about">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased flex flex-col min-h-screen">
+
+  <header class="border-b border-stone-200 bg-white/90 backdrop-blur-sm sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <a href="/" class="font-bold text-base sm:text-lg tracking-tight shrink-0">☕ MyCoffeeRatio</a>
+      <nav aria-label="Main navigation" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-stone-600 whitespace-nowrap">
+        <a href="/" class="hover:text-amber-800 transition">Calculator</a>
+        <a href="/french-press" class="hover:text-amber-800 transition">French Press</a>
+        <a href="/about" class="text-amber-800 font-semibold">About</a>
+        <a href="/contact" class="hidden sm:inline hover:text-amber-800 transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-3xl mx-auto px-4 py-10 sm:py-14">
+    <p class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-100 rounded-full px-3 py-1 mb-4">Behind the Bar</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">About MyCoffeeRatio</h1>
+    <p class="mt-4 text-lg text-stone-600 leading-relaxed">
+      MyCoffeeRatio is a fast, clutter-free brewing tool built by Ivan, a working barista at an independent bookstore café with prior experience in commercial coffee and tea recipe formulation.
+    </p>
+
+    <div class="mt-8 space-y-8 text-stone-700 leading-relaxed">
+      <section class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <h2 class="text-xl font-bold text-stone-900">Why I Built This Calculator</h2>
+        <p class="mt-3">
+          Behind the café bar, the single most common question regular readers ask when buying a bag of whole beans isn't about tasting notes or origin elevation — it's: <em>"How much coffee and water should I actually use at home tomorrow morning?"</em>
+        </p>
+        <p class="mt-3">
+          Most recipe pages bury a simple ratio beneath pop-up newsletters, autoplay ads, and long essays. Worse, many generic calculators treat espresso water input the same as liquid espresso yield, or forget that a "cup" mark on an American drip machine (5 fl oz) and a glass French press (4 fl oz) is completely different from an everyday 8 fl oz mug.
+        </p>
+        <p class="mt-3">
+          I built <a href="/" class="font-semibold text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-900">MyCoffeeRatio</a> so anyone — with a 0.1 g coffee scale or just a kitchen tablespoon — can open one page at 6:30 a.m. and get an accurate, repeatable recipe in three seconds.
+        </p>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <h2 class="text-xl font-bold text-stone-900">How Our Ratios &amp; Brew Specs Work</h2>
+        <ul class="mt-3 space-y-2.5 list-disc pl-5">
+          <li><strong class="text-stone-900">SCA Golden Cup Foundation:</strong> Our default filter ratios (1:16 for pour over and auto drip) and thermal targets (195–205°F / 90–96°C) follow Specialty Coffee Association (SCA) Golden Cup guidelines (~55–63 g per liter), adjusted for real home grinders.</li>
+          <li><strong class="text-stone-900">Immersion vs. Percolation Adjustments:</strong> Full-immersion brewers like the <a href="/french-press" class="font-semibold text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-900">French press</a> default to 1:15 to compensate for lower extraction efficiency compared to drip percolation.</li>
+          <li><strong class="text-stone-900">Realistic Tablespoon Conversions:</strong> When weighing without a scale, we use <strong>5.3 grams per level US tablespoon</strong> of medium-ground coffee as a practical average, while noting that dark roasts are less dense than light roasts.</li>
+          <li><strong class="text-stone-900">Dynamic Barista Cues:</strong> Every preset pairs your exact dose with bloom water weight (2× dry coffee weight), grind size comparisons, and straightforward dial-in advice.</li>
+        </ul>
+      </section>
+
+      <section class="bg-amber-50 rounded-2xl border border-amber-200 p-6">
+        <h2 class="text-lg font-bold text-stone-900">Get in Touch</h2>
+        <p class="mt-2 text-sm text-stone-700">
+          Have a question about dialing in a tricky bag of beans, spotted an edge case in a calculation, or want a dedicated calculator for your favorite brewer? Visit the <a href="/contact" class="font-semibold text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-900">Contact page</a> or email <a href="mailto:hello@mycoffeeratio.com" class="font-semibold text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-900">hello@mycoffeeratio.com</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white py-8 text-sm text-stone-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 MyCoffeeRatio · Made by a working barista</p>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/" class="hover:text-stone-900 transition">Calculator</a>
+        <a href="/french-press" class="hover:text-stone-900 transition">French Press</a>
+        <a href="/about" class="hover:text-stone-900 transition">About</a>
+        <a href="/privacy" class="hover:text-stone-900 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-stone-900 transition">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

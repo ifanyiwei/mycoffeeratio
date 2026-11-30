@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>French Press Coffee Ratio Calculator: Grams, Cups &amp; Tbsp</title>
+  <meta name="description" content="Free French press coffee ratio calculator for 1:15, 1:14, and 1:16 brews. Get exact grams, tablespoons, and water for 3-cup, 4-cup, and 8-cup presses.">
+  <link rel="canonical" href="https://mycoffeeratio.com/french-press">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased">
+
+  <header class="border-b border-stone-200 bg-white/90 backdrop-blur-sm sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <a href="/" class="font-bold text-base sm:text-lg tracking-tight shrink-0">☕ MyCoffeeRatio</a>
+      <nav aria-label="Main navigation" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-stone-600 whitespace-nowrap">
+        <a href="/" class="hover:text-amber-800 transition">Calculator</a>
+        <a href="/french-press" class="text-amber-800 font-semibold">French Press</a>
+        <a href="/about" class="hover:text-amber-800 transition">About</a>
+        <a href="/contact" class="hidden sm:inline hover:text-amber-800 transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + FRENCH PRESS CALCULATOR -->
+    <section class="max-w-6xl mx-auto px-4 pt-6 pb-10 lg:pt-14 grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+
+      <div class="lg:pt-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-stone-500 mb-3">
+          <a href="/" class="hover:text-amber-800">Home</a> <span aria-hidden="true">/</span> <span class="text-stone-700 font-medium">French Press</span>
+        </nav>
+        <p class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-100 rounded-full px-3 py-1 mb-4">Immersion Brew Guide · 1:15 Standard</p>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">French Press Coffee Ratio Calculator</h1>
+        <p class="mt-3 text-base sm:text-xl text-stone-600 leading-relaxed">
+          Dial in the exact coarse coffee grams, tablespoons, and water volume for 3-cup, 4-cup, 8-cup (1 L), or 12-cup French presses — no more weak cups or muddy sludge.
+        </p>
+        <a href="#fp-calculator" class="mt-5 inline-flex items-center gap-2 bg-amber-700 hover:bg-amber-800 text-white font-semibold text-lg rounded-xl px-6 py-3 shadow-sm transition">
+          Calculate French Press Ratio <span aria-hidden="true">↓</span>
+        </a>
+        <div class="mt-6 rounded-xl bg-white border border-stone-200 p-4 text-sm text-stone-600">
+          <strong class="text-stone-900">Barista heads-up on French press "cups":</strong> Most glass French presses (like Bodum) measure <strong>1 press cup = 4 fl oz (120 ml)</strong> — half of a standard 8 oz mug. So an "8-cup" press actually holds 34 oz (1 liter), or about four mugs.
+        </div>
+      </div>
+
+      <!-- DEDICATED FRENCH PRESS CALCULATOR -->
+      <div id="fp-calculator" class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6 scroll-mt-16">
+        <h2 class="text-lg font-bold mb-3">1. Pick your French press size</h2>
+        <div id="sizes" class="flex flex-wrap gap-2" role="radiogroup" aria-label="French press size"></div>
+
+        <h2 class="text-lg font-bold mt-6 mb-3">2. Choose brew strength</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="strengths" class="flex flex-wrap gap-2" role="radiogroup" aria-label="French press strength"></div>
+          <label class="flex items-center gap-1 ml-auto text-sm text-stone-600">
+            Ratio 1 :
+            <input id="ratio" type="number" inputmode="decimal" min="8" max="22" step="0.5" value="15"
+                   class="w-16 border border-stone-300 rounded-lg px-2 py-1.5 text-center font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </label>
+        </div>
+
+        <h2 class="text-lg font-bold mt-6 mb-1">3. Fine-tune coffee <span class="font-normal text-stone-500">or</span> water</h2>
+        <p class="text-sm text-stone-500 mb-3">Edit either box to scale for leftover beans or any custom carafe.</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="coffee" class="block text-sm font-medium text-stone-700 mb-1">Coarse Coffee</label>
+            <div class="flex">
+              <input id="coffee" type="number" inputmode="decimal" min="0" step="0.1" value="33.3"
+                     class="w-full min-w-0 border border-stone-300 rounded-l-lg px-3 py-2.5 text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <select id="coffeeUnit" aria-label="Coffee unit" class="w-24 shrink-0 border border-l-0 border-stone-300 rounded-r-lg bg-stone-50 px-2 text-sm">
+                <option value="g">grams</option>
+                <option value="tbsp">tbsp</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="water" class="block text-sm font-medium text-stone-700 mb-1">Hot Water</label>
+            <div class="flex">
+              <input id="water" type="number" inputmode="decimal" min="0" step="1" value="500"
+                     class="w-full min-w-0 border border-stone-300 rounded-l-lg px-3 py-2.5 text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <select id="waterUnit" aria-label="Water unit" class="w-36 shrink-0 border border-l-0 border-stone-300 rounded-r-lg bg-stone-50 px-2 text-sm">
+                <option value="g">g / ml</option>
+                <option value="oz">fl oz</option>
+                <option value="cup8">mugs (8 oz)</option>
+                <option value="cup4">press cups (4 oz)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULT -->
+        <div id="result" aria-live="polite" class="mt-5 rounded-xl bg-amber-50 border border-amber-200 p-4">
+          <p class="text-sm font-medium text-amber-900">Your French press recipe</p>
+          <p id="resultMain" class="mt-1 text-xl sm:text-2xl font-bold text-stone-900">33.3 g coffee + 500 g water</p>
+          <p id="resultSub" class="mt-1 text-sm text-stone-600">≈ 6.3 tbsp coffee · 16.9 fl oz water · 2.11 mugs (8 oz) · ratio 1:15</p>
+        </div>
+
+        <!-- FRENCH PRESS BARISTA TIMELINE -->
+        <div class="mt-6">
+          <h2 class="text-lg font-bold mb-3">4. Clean-cup steep specs (SCA)</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Grind size</p>
+              <p class="mt-1 font-semibold">Coarse</p>
+              <p class="text-sm text-stone-500">like sea salt or breadcrumbs</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Water temp</p>
+              <p class="mt-1 font-semibold">195–205°F</p>
+              <p class="text-sm text-stone-500">90–96°C · 30 s off the boil</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Bloom water</p>
+              <p id="fpBloom" class="mt-1 font-semibold">67 g water</p>
+              <p class="text-sm text-stone-500">2× coffee weight · 30 s</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Total steep</p>
+              <p class="mt-1 font-semibold">4:00</p>
+              <p class="text-sm text-stone-500">+ 1 min settle for less silt</p>
+            </div>
+          </div>
+          <ol id="fpSteps" class="mt-4 space-y-1.5 text-sm text-stone-700 list-decimal pl-5">
+            <li>Add 33.3 g coarse coffee to a warmed carafe and pour 67 g water to bloom for 30 s.</li>
+            <li>Pour the remaining water up to 500 g and rest the lid on top without plunging.</li>
+            <li>At 4:00, gently stir the top crust so grounds sink, and skim off any surface foam.</li>
+            <li>Press the plunger slowly just to the liquid surface and pour immediately.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRENCH PRESS RATIO CHART BY BEAKER SIZE -->
+    <section class="max-w-6xl mx-auto px-4 py-10 border-t border-stone-200">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">French Press Ratio Chart by Carafe Size</h2>
+      <p class="mt-2 text-stone-600 max-w-3xl">
+        Match the cup size printed on your French press box to real milliliters, ounces, grams, and level tablespoons (1 tbsp ≈ 5.3 g coarse-ground coffee).
+      </p>
+      <div class="mt-6 overflow-x-auto bg-white rounded-2xl border border-stone-200 shadow-sm">
+        <table class="w-full min-w-[600px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-stone-200 bg-stone-100/80 text-stone-700">
+              <th class="py-3.5 px-4 font-semibold">Press Box Label</th>
+              <th class="py-3.5 px-4 font-semibold">Actual Water Volume</th>
+              <th class="py-3.5 px-4 font-semibold">Classic 1:15 (Balanced)</th>
+              <th class="py-3.5 px-4 font-semibold">Bold 1:14 (Rich / Milk)</th>
+              <th class="py-3.5 px-4 font-semibold">Real 8 oz Mugs</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 text-stone-700">
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Single Mug</td>
+              <td class="py-3 px-4">300 ml (10.1 fl oz)</td>
+              <td class="py-3 px-4">20 g (3.8 tbsp)</td>
+              <td class="py-3 px-4">21.4 g (4.0 tbsp)</td>
+              <td class="py-3 px-4">1 generous mug</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">3-Cup French Press</td>
+              <td class="py-3 px-4">350 ml (12 fl oz)</td>
+              <td class="py-3 px-4">23.3 g (4.4 tbsp)</td>
+              <td class="py-3 px-4">25 g (4.7 tbsp)</td>
+              <td class="py-3 px-4">~1.5 mugs</td>
+            </tr>
+            <tr class="bg-amber-50/40">
+              <td class="py-3 px-4 font-medium text-stone-900">4-Cup French Press</td>
+              <td class="py-3 px-4">500 ml (17 fl oz)</td>
+              <td class="py-3 px-4">33.3 g (6.3 tbsp)</td>
+              <td class="py-3 px-4">35.7 g (6.7 tbsp)</td>
+              <td class="py-3 px-4">~2 mugs</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">8-Cup Standard Press</td>
+              <td class="py-3 px-4">1000 ml (34 fl oz / 1 L)</td>
+              <td class="py-3 px-4">66.7 g (12.6 tbsp)</td>
+              <td class="py-3 px-4">71.4 g (13.5 tbsp)</td>
+              <td class="py-3 px-4">~4 mugs</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">12-Cup Large Press</td>
+              <td class="py-3 px-4">1500 ml (51 fl oz / 1.5 L)</td>
+              <td class="py-3 px-4">100 g (18.9 tbsp)</td>
+              <td class="py-3 px-4">107.1 g (20.2 tbsp)</td>
+              <td class="py-3 px-4">~6 mugs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BARISTA GUIDE + LINK BACK TO MAIN CALCULATOR -->
+    <section class="max-w-6xl mx-auto px-4 pb-14 grid md:grid-cols-2 gap-8">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <h2 class="text-xl font-bold">1:15 vs 1:14 vs 1:16: Which French Press Ratio Is Best?</h2>
+        <ul class="mt-4 space-y-3 text-sm text-stone-700 leading-relaxed">
+          <li><strong class="text-stone-900">1:15 (Barista Default):</strong> Because a metal mesh filter lets natural coffee oils pass into the cup, immersion brewing extracts slightly less efficiently than paper-filtered pour over. Using 1 part coffee to 15 parts water compensates for that and delivers sweet, syrupy body without heaviness.</li>
+          <li><strong class="text-stone-900">1:14 or 1:12 (Bold / With Milk):</strong> Choose 1:14 for medium-dark roasts or 1:12 when you plan to add a splash of milk or oat milk and want the chocolatey notes to cut through.</li>
+          <li><strong class="text-stone-900">1:16 (Smooth / Light Roasts):</strong> Great for floral single-origin light roasts when you prefer tea-like clarity over heavy mouthfeel.</li>
+        </ul>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <h2 class="text-xl font-bold">3 Barista Fixes for Muddy or Bitter French Press</h2>
+          <ol class="mt-4 space-y-3 text-sm text-stone-700 leading-relaxed list-decimal pl-5">
+            <li><strong class="text-stone-900">Break the crust and skim before plunging:</strong> Bitter fines float in the tan foam on top. Skimming that foam with a spoon at 4:00 removes most grit before you press.</li>
+            <li><strong class="text-stone-900">Don't mash the grounds at the bottom:</strong> Stop plunging as soon as the mesh touches the settled bed of grounds so you don't stir silt back into the liquid.</li>
+            <li><strong class="text-stone-900">Decant what you don't drink:</strong> Coffee left sitting on wet grounds keeps extracting and turns harsh within 10 minutes — pour any extra into a thermal mug.</li>
+          </ol>
+        </div>
+        <p class="mt-6 pt-4 border-t border-stone-200 text-sm text-stone-600">
+          Brewing V60, auto drip, espresso, or cold brew today? Switch to our all-in-one <a href="/" class="font-semibold text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-900">coffee to water ratio calculator</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white py-8 text-sm text-stone-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 MyCoffeeRatio · Made by a working barista</p>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/" class="hover:text-stone-900 transition">Calculator</a>
+        <a href="/french-press" class="hover:text-stone-900 transition">French Press</a>
+        <a href="/about" class="hover:text-stone-900 transition">About</a>
+        <a href="/privacy" class="hover:text-stone-900 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-stone-900 transition">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const G_PER_TBSP = 5.3;
+    const WATER_UNITS = { g: 1, oz: 29.5735, cup8: 236.588, cup4: 118.294 };
+    const COFFEE_UNITS = { g: 1, tbsp: G_PER_TBSP };
+
+    const SIZES = [
+      { label: 'Single Mug (300 ml)', waterG: 300 },
+      { label: '3-Cup (350 ml)', waterG: 350 },
+      { label: '4-Cup (500 ml)', waterG: 500 },
+      { label: '8-Cup / 1 L', waterG: 1000 },
+      { label: '12-Cup / 1.5 L', waterG: 1500 }
+    ];
+    const STRENGTHS = [
+      { label: 'Smooth 1:16', ratio: 16 },
+      { label: 'Classic 1:15', ratio: 15 },
+      { label: 'Bold 1:14', ratio: 14 },
+      { label: 'Extra Bold 1:12', ratio: 12 }
+    ];
+
+    const state = { sizeIdx: 2, strengthIdx: 1, ratio: 15, waterG: 500, coffeeG: 500 / 15, anchor: 'water' };
+    const $ = id => document.getElementById(id);
+    const fmt = (n, d = 1) => {
+      if (!isFinite(n)) return '';
+      const s = n.toFixed(d);
+      return s.includes('.') ? s.replace(/\.?0+$/, '') : s;
+    };
+    const chipClass = active => 'px-3 py-2 rounded-lg text-sm font-medium border transition ' +
+      (active ? 'bg-amber-700 text-white border-amber-700' : 'bg-white text-stone-700 border-stone-300 hover:border-amber-500');
+
+    function renderChips() {
+      const sz = $('sizes');
+      sz.innerHTML = '';
+      SIZES.forEach((s, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = s.label;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', idx === state.sizeIdx);
+        b.className = chipClass(idx === state.sizeIdx);
+        b.onclick = () => {
+          state.sizeIdx = idx;
+          state.waterG = s.waterG;
+          state.anchor = 'water';
+          renderChips();
+          update();
+        };
+        sz.appendChild(b);
+      });
+      const st = $('strengths');
+      st.innerHTML = '';
+      STRENGTHS.forEach((s, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = s.label;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', idx === state.strengthIdx);
+        b.className = chipClass(idx === state.strengthIdx);
+        b.onclick = () => {
+          state.strengthIdx = idx;
+          state.ratio = s.ratio;
+          renderChips();
+          update();
+        };
+        st.appendChild(b);
+      });
+    }
+
+    function recalc() {
+      if (state.anchor === 'water') state.coffeeG = state.waterG / state.ratio;
+      else state.waterG = state.coffeeG * state.ratio;
+    }
+
+    function renderInputs(skip) {
+      const cu = COFFEE_UNITS[$('coffeeUnit').value];
+      const wu = WATER_UNITS[$('waterUnit').value];
+      if (skip !== 'coffee') $('coffee').value = fmt(state.coffeeG / cu, 1);
+      if (skip !== 'water') $('water').value = fmt(state.waterG / wu, $('waterUnit').value.startsWith('cup') ? 2 : ($('waterUnit').value === 'g' ? 0 : 1));
+      if (skip !== 'ratio') $('ratio').value = fmt(state.ratio, 1);
+    }
+
+    function renderResult() {
+      if (!(state.coffeeG > 0) || !(state.waterG > 0) || !(state.ratio > 0)) {
+        $('resultMain').textContent = 'Enter an amount above';
+        $('resultSub').textContent = '';
+        return;
+      }
+      const c = fmt(state.coffeeG, 1), w = fmt(state.waterG, 0);
+      $('resultMain').textContent = `${c} g coffee + ${w} g water`;
+      $('resultSub').textContent = [
+        `≈ ${fmt(state.coffeeG / G_PER_TBSP, 1)} tbsp coffee`,
+        `${fmt(state.waterG / WATER_UNITS.oz, 1)} fl oz water`,
+        `${fmt(state.waterG / WATER_UNITS.cup8, 2)} mugs (8 oz)`,
+        `ratio 1:${fmt(state.ratio, 1)}`
+      ].join(' · ');
+
+      const bloom = Math.min(Math.round(state.coffeeG * 2), Math.round(state.waterG * 0.5));
+      $('fpBloom').textContent = `${bloom} g water`;
+      const steps = [
+        `Add ${c} g coarse coffee to a warmed carafe and pour ${bloom} g water to bloom for 30 s.`,
+        `Pour the remaining water up to ${w} g and rest the lid on top without plunging.`,
+        `At 4:00, gently stir the top crust so grounds sink, and skim off any surface foam.`,
+        `Press the plunger slowly just to the liquid surface and pour immediately.`
+      ];
+      const ol = $('fpSteps');
+      ol.innerHTML = '';
+      steps.forEach(t => { const li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+    }
+
+    function update(skip) { recalc(); renderInputs(skip); renderResult(); }
+
+    $('ratio').addEventListener('input', () => {
+      const v = parseFloat($('ratio').value);
+      state.ratio = v > 0 ? v : NaN;
+      state.strengthIdx = STRENGTHS.findIndex(s => s.ratio === v);
+      renderChips();
+      update('ratio');
+    });
+    $('coffee').addEventListener('input', () => {
+      state.anchor = 'coffee';
+      state.coffeeG = parseFloat($('coffee').value) * COFFEE_UNITS[$('coffeeUnit').value];
+      state.sizeIdx = -1;
+      renderChips();
+      update('coffee');
+    });
+    $('water').addEventListener('input', () => {
+      state.anchor = 'water';
+      state.waterG = parseFloat($('water').value) * WATER_UNITS[$('waterUnit').value];
+      state.sizeIdx = SIZES.findIndex(s => Math.abs(s.waterG - state.waterG) < 1);
+      renderChips();
+      update('water');
+    });
+    $('coffeeUnit').addEventListener('change', () => renderInputs());
+    $('waterUnit').addEventListener('change', () => renderInputs());
+
+    renderChips();
+    update();
+  </script>
+</body>
+</html>
