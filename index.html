@@ -278,8 +278,142 @@
       </div>
     </section>
 
-    <!-- MODULE 4: Dedicated Brew Calculators & Barista Info -->
-    <section class="max-w-6xl mx-auto px-4 pb-14">
+    <!-- MODULE 4: Barista Guide, 3-Step Walkthrough, Honest Comparisons & FAQ -->
+    <article id="guide" class="max-w-6xl mx-auto px-4 py-10 border-t border-stone-200 space-y-12">
+
+      <!-- 1. What Problem This Solves (3 paragraphs) -->
+      <section class="max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Why Coffee-to-Water Ratio Matters</h2>
+        <div class="mt-4 space-y-4 text-stone-700 leading-relaxed">
+          <p>
+            Most homemade coffee tastes unexpectedly watery, sour, or harshly bitter for one simple reason: inconsistent dosing. A "heaping scoop" of grounds can weigh anywhere from 5 to 9 grams depending on roast level and grind size, quietly pushing your morning cup from a thin 1:20 to a muddy 1:12 without you realizing anything changed.
+          </p>
+          <p>
+            The second trap is the word "cup." Automatic drip carafes mark a cup at 5 fl oz (148 ml), many French press beakers use 4 fl oz (118 ml), and a standard kitchen mug holds 8–12 fl oz (240–355 ml). Following a generic "per cup" rule breaks down the moment you switch brewers or scale up for guests.
+          </p>
+          <p>
+            This coffee to water ratio calculator removes the mental math across seven brewing methods—from paper-filtered pour over and auto drip to immersion French press, espresso dose-to-yield, and cold brew concentrate. Type whichever amount you know first, and you get exact grams, tablespoon estimates, and SCA-aligned grind, temperature, and bloom targets in seconds.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. How to Use (Steps 1/2/3 + Screenshot) -->
+      <section class="border-t border-stone-200 pt-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">How to Use This Calculator in 3 Steps</h2>
+            <ol class="mt-5 space-y-5">
+              <li class="flex gap-4">
+                <span class="flex-none w-8 h-8 rounded-full bg-amber-100 text-amber-900 font-bold text-sm flex items-center justify-center">1</span>
+                <div>
+                  <h3 class="font-bold text-stone-900">Choose your brew method and strength</h3>
+                  <p class="mt-1 text-stone-700 leading-relaxed">
+                    Select one of the seven presets—Pour Over / V60, Auto Drip, French Press, Espresso, AeroPress, Cold Brew Concentrate, or Ready-to-Drink Cold Brew. Tap Light, Standard, or Strong, or enter any custom ratio (such as <code class="text-sm bg-stone-100 px-1.5 py-0.5 rounded">1:15.5</code>) in the ratio field.
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="flex-none w-8 h-8 rounded-full bg-amber-100 text-amber-900 font-bold text-sm flex items-center justify-center">2</span>
+                <div>
+                  <h3 class="font-bold text-stone-900">Type either coffee or water in your preferred unit</h3>
+                  <p class="mt-1 text-stone-700 leading-relaxed">
+                    Have 18 g of beans left? Enter <code class="text-sm bg-stone-100 px-1.5 py-0.5 rounded">18</code> in Coffee to see the exact water volume. Brewing for two 8 oz mugs or a 6-cup drip pot? Switch the Water unit to <code class="text-sm bg-stone-100 px-1.5 py-0.5 rounded">mugs (8 oz)</code> or <code class="text-sm bg-stone-100 px-1.5 py-0.5 rounded">machine cups (5 oz)</code> and the coffee dose updates automatically.
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="flex-none w-8 h-8 rounded-full bg-amber-100 text-amber-900 font-bold text-sm flex items-center justify-center">3</span>
+                <div>
+                  <h3 class="font-bold text-stone-900">Brew with the live recipe card and SCA specs</h3>
+                  <p class="mt-1 text-stone-700 leading-relaxed">
+                    Read both exact grams and level tablespoon estimates in the amber recipe box, then follow the auto-scaled grind size, water temperature (°F/°C), 2× bloom weight, and step-by-step pour timings directly below it.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <figure class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-3 shadow-sm">
+            <img src="/calculator-guide.png"
+                 width="536" height="640" loading="lazy" decoding="async"
+                 alt="Coffee to water ratio calculator showing Pour Over at 1:16 with 15 grams of coffee, 240 grams of water, and tablespoon equivalents"
+                 class="w-full h-auto rounded-xl border border-stone-100">
+            <figcaption class="mt-2.5 px-1 text-xs text-stone-500">
+              Example: Pour Over at the 1:16 golden ratio gives 15 g coffee (≈ 2.8 tbsp) for one 240 g (8.1 fl oz) mug.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 3. Honest Comparison With 2 Alternatives -->
+      <section class="border-t border-stone-200 pt-10">
+        <div class="max-w-3xl">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Scale + Ratio Calculator vs. Two Common Alternatives</h2>
+          <p class="mt-2 text-stone-600 leading-relaxed">
+            You do not need specialty gear to enjoy coffee—here is an honest look at where weighing by ratio beats everyday shortcuts, and where shortcuts are fine.
+          </p>
+        </div>
+        <div class="mt-5 grid md:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+            <h3 class="text-lg font-bold text-stone-900">1. Measuring by Tablespoons (No Scale)</h3>
+            <p class="mt-2 text-sm text-stone-700 leading-relaxed">
+              <strong class="text-stone-900">Best for:</strong> Fast weekday drip pots where zero extra gear matters more than precision.
+            </p>
+            <p class="mt-2 text-sm text-stone-700 leading-relaxed">
+              <strong class="text-stone-900">The trade-off:</strong> Bean density varies by up to ±20%. One level tablespoon of airy dark-roast coarse grounds weighs ~4.5 g, while dense light-roast fine grounds can exceed 6 g. If you don't own a scale yet, use our calculator's <code class="text-xs bg-stone-100 px-1 py-0.5 rounded">tbsp</code> mode (based on 5.3 g/tbsp) and adjust by half a spoon to taste.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+            <h3 class="text-lg font-bold text-stone-900">2. Carafe Lines &amp; "2 Tbsp per 6 oz Cup" Rule</h3>
+            <p class="mt-2 text-sm text-stone-700 leading-relaxed">
+              <strong class="text-stone-900">Best for:</strong> Brewing the exact same pot size on the same drip machine every single morning.
+            </p>
+            <p class="mt-2 text-sm text-stone-700 leading-relaxed">
+              <strong class="text-stone-900">The trade-off:</strong> Memorized rules collapse across different cup definitions (4 oz press vs. 5 oz drip vs. 8 oz mug) and cannot handle espresso's <code class="text-xs bg-stone-100 px-1 py-0.5 rounded">1:2</code> liquid-yield ratio or cold brew concentrate dilution.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Frequently Asked Questions (5 real-user questions) -->
+      <section class="border-t border-stone-200 pt-10 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Frequently Asked Questions</h2>
+        <div class="mt-5 space-y-6">
+          <div>
+            <h3 class="text-lg font-bold text-stone-900">What is the golden ratio for coffee to water?</h3>
+            <p class="mt-1.5 text-stone-700 leading-relaxed">
+              For filter coffee (pour over and auto drip), the SCA Golden Cup standard centers on <strong>1:16</strong>—about 60 grams of coffee per liter of water, or 15 g for one 240 ml mug. Move to 1:15 for a richer cup, 1:17 for a lighter, tea-like brew, and 1:2 (dry dose to liquid yield) for espresso.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-stone-900">How many tablespoons of coffee per 8 oz cup of water?</h3>
+            <p class="mt-1.5 text-stone-700 leading-relaxed">
+              At a balanced 1:16 ratio, one 8 fl oz (240 ml) mug calls for <strong>15 grams of coffee</strong>, which is about <strong>2.8 level tablespoons</strong> (just under 3 level tbsp, assuming ~5.3 g per level tablespoon of medium-ground coffee). For a bolder 1:15 mug, use 3 full level tablespoons (16 g).
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-stone-900">Is 1:15 or 1:16 better for pour over and French press?</h3>
+            <p class="mt-1.5 text-stone-700 leading-relaxed">
+              Paper-filtered pour overs like a V60 usually taste sweetest and cleanest at <strong>1:16</strong>. Metal-filtered immersion brewers—especially a <a href="/french-press" class="text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-900">French press</a>—generally shine at <strong>1:15</strong>, where slightly higher coffee concentration complements their fuller body.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-stone-900">Does 1 ml of water equal 1 gram for coffee?</h3>
+            <p class="mt-1.5 text-stone-700 leading-relaxed">
+              Yes, for practical home brewing. At room temperature, 1 ml of water weighs exactly 1.00 g. At brewing temperature (200°F / 93°C), water expands slightly to ~0.96 g/ml—a minor 4% difference that stays invisible as long as you stick to either grams or milliliters consistently.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-stone-900">Why does my coffee still taste sour or bitter at a 1:16 ratio?</h3>
+            <p class="mt-1.5 text-stone-700 leading-relaxed">
+              Ratio sets <strong>strength</strong> (concentration), while grind size and brew time drive <strong>extraction</strong> (flavor balance). Keep 1:16 locked and adjust one variable: if your cup tastes sharp or sour, grind slightly finer; if it tastes dry or bitter, grind coarser or wait 30 seconds off the boil before pouring.
+            </p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- MODULE 5: Dedicated Brew Calculators & Barista Info -->
+    <section class="max-w-6xl mx-auto px-4 pt-10 pb-14 border-t border-stone-200">
       <h2 class="text-2xl font-bold tracking-tight">Dedicated Brew Calculators &amp; Guides</h2>
       <p class="mt-2 text-stone-600">Need beaker-specific cup markings or immersion steep tips? Jump into our dedicated brewer tools.</p>
       <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
