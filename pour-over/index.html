@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pour Over Coffee Ratio Calculator: V60, Chemex &amp; Grams</title>
+  <meta name="description" content="Free pour over coffee ratio calculator for Hario V60, Chemex, and Kalita Wave. Get exact grams, tablespoons, bloom water, and timed pour steps instantly.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mycoffeeratio.com/pour-over">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyCoffeeRatio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Pour Over Coffee Ratio Calculator: V60, Chemex &amp; Grams">
+  <meta property="og:description" content="Free pour over coffee ratio calculator for Hario V60, Chemex, and Kalita Wave. Get exact grams, tablespoons, bloom water, and timed pour steps instantly.">
+  <meta property="og:url" content="https://mycoffeeratio.com/pour-over">
+  <meta property="og:image" content="https://mycoffeeratio.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pour Over Coffee Ratio Calculator by MyCoffeeRatio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pour Over Coffee Ratio Calculator: V60, Chemex &amp; Grams">
+  <meta name="twitter:description" content="Free pour over coffee ratio calculator for Hario V60, Chemex, and Kalita Wave. Get exact grams, tablespoons, bloom water, and timed pour steps instantly.">
+  <meta name="twitter:image" content="https://mycoffeeratio.com/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mycoffeeratio.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pour Over Coffee Ratio Calculator",
+            "item": "https://mycoffeeratio.com/pour-over"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://mycoffeeratio.com/pour-over#calculator",
+        "name": "Pour Over Coffee Ratio Calculator",
+        "url": "https://mycoffeeratio.com/pour-over",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Free pour over coffee ratio calculator for Hario V60, Chemex, Kalita Wave, Clever Dripper, and Japanese Iced coffee with timed scale-weight pour steps.",
+        "image": "https://mycoffeeratio.com/og-image.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased">
+
+  <header class="border-b border-stone-200 bg-white/90 backdrop-blur-sm sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <a href="/" class="font-bold text-base sm:text-lg tracking-tight shrink-0">☕ MyCoffeeRatio</a>
+      <nav aria-label="Main navigation" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-stone-600 whitespace-nowrap">
+        <a href="/" class="py-2 inline-block hover:text-amber-800 transition">Calculator</a>
+        <a href="/pour-over" class="py-2 inline-block text-amber-800 font-semibold">Pour Over</a>
+        <a href="/french-press" class="py-2 inline-block hover:text-amber-800 transition">French Press</a>
+        <a href="/about" class="hidden sm:inline-block py-2 hover:text-amber-800 transition">About</a>
+        <a href="/contact" class="hidden md:inline-block py-2 hover:text-amber-800 transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + POUR OVER CALCULATOR -->
+    <section class="max-w-6xl mx-auto px-4 pt-6 pb-10 lg:pt-14 grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+
+      <div class="lg:pt-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-stone-600 mb-3">
+          <a href="/" class="hover:text-amber-800">Home</a> <span aria-hidden="true">/</span> <span class="text-stone-800 font-medium">Pour Over</span>
+        </nav>
+        <p class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-100 rounded-full px-3 py-1 mb-4">Filter Brew Guide · 1:16 Golden Ratio</p>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Pour Over Coffee Ratio Calculator</h1>
+        <p class="mt-3 text-base sm:text-xl text-stone-600 leading-relaxed">
+          Calculate exact coffee grams, level tablespoons, bloom water, and cumulative scale weights for Hario V60, Chemex, Kalita Wave, Clever Dripper, and Japanese iced pour over.
+        </p>
+        <a href="#po-calculator" class="mt-5 inline-flex items-center gap-2 bg-amber-700 hover:bg-amber-800 text-white font-semibold text-lg rounded-xl px-6 py-3 shadow-sm transition">
+          Calculate Pour Over Ratio <span aria-hidden="true">↓</span>
+        </a>
+        <div class="mt-6 rounded-xl bg-white border border-stone-200 p-4 text-sm text-stone-700 leading-relaxed">
+          <strong class="text-stone-900">Barista baseline:</strong> Most paper-filtered cones shine at <strong>1:16 (60–62.5 g per liter)</strong>. Use <strong>15.6 g coffee to 250 g water</strong> for a single V60 mug, or <strong>31.3 g to 500 g</strong> for a two-cup Chemex batch.
+        </div>
+      </div>
+
+      <!-- DEDICATED POUR OVER CALCULATOR -->
+      <div id="po-calculator" class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6 scroll-mt-16">
+        <h2 class="text-lg font-bold mb-3">1. Pick your dripper</h2>
+        <div id="drippers" class="flex flex-wrap gap-2" role="radiogroup" aria-label="Pour over dripper"></div>
+
+        <h2 class="text-lg font-bold mt-6 mb-3">2. Choose brew strength</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="strengths" class="flex flex-wrap gap-2" role="radiogroup" aria-label="Pour over strength"></div>
+          <label class="flex items-center gap-1 ml-auto text-sm text-stone-600">
+            Ratio 1 :
+            <input id="ratio" type="number" inputmode="decimal" min="8" max="22" step="0.5" value="16"
+                   class="w-16 border border-stone-300 rounded-lg px-2 py-1.5 text-center font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </label>
+        </div>
+
+        <h2 class="text-lg font-bold mt-6 mb-1">3. Enter coffee <span class="font-normal text-stone-600">or</span> water</h2>
+        <p class="text-sm text-stone-600 mb-3">Edit either field — the other scales automatically.</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="coffee" class="block text-sm font-medium text-stone-700 mb-1">Coffee Dose</label>
+            <div class="flex">
+              <input id="coffee" type="number" inputmode="decimal" min="0" step="0.1" value="15.6"
+                     class="w-full min-w-0 border border-stone-300 rounded-l-lg px-3 py-2.5 text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <select id="coffeeUnit" aria-label="Coffee unit" class="w-24 shrink-0 border border-l-0 border-stone-300 rounded-r-lg bg-stone-50 px-2 text-sm">
+                <option value="g">grams</option>
+                <option value="tbsp">tbsp</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="water" id="waterLabel" class="block text-sm font-medium text-stone-700 mb-1">Brew Water</label>
+            <div class="flex">
+              <input id="water" type="number" inputmode="decimal" min="0" step="1" value="250"
+                     class="w-full min-w-0 border border-stone-300 rounded-l-lg px-3 py-2.5 text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <select id="waterUnit" aria-label="Water unit" class="w-32 shrink-0 border border-l-0 border-stone-300 rounded-r-lg bg-stone-50 px-2 text-sm">
+                <option value="g">g / ml</option>
+                <option value="oz">fl oz</option>
+                <option value="cup8">mugs (8 oz)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULT -->
+        <div id="result" aria-live="polite" class="mt-5 rounded-xl bg-amber-50 border border-amber-200 p-4">
+          <p class="text-sm font-medium text-amber-900">Your pour over recipe</p>
+          <p id="resultMain" class="mt-1 text-xl sm:text-2xl font-bold text-stone-900">15.6 g coffee + 250 g water</p>
+          <p id="resultSub" class="mt-1 text-sm text-stone-700">≈ 2.9 tbsp coffee · 8.5 fl oz water · 1.06 mugs (8 oz) · ratio 1:16</p>
+          <p id="dripperNote" class="mt-2 text-sm text-amber-900">Hario V60: crisp paper clarity; keep pours steady inside the center ring.</p>
+        </div>
+
+        <!-- POUR OVER BARISTA TIMELINE -->
+        <div class="mt-6">
+          <h2 class="text-lg font-bold mb-3">4. Scale-weight pour timeline (SCA)</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-600">Grind size</p>
+              <p id="poGrind" class="mt-1 font-semibold">Medium-fine</p>
+              <p id="poGrindHint" class="text-sm text-stone-600">like table salt</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-600">Water temp</p>
+              <p id="poTemp" class="mt-1 font-semibold">195–205°F</p>
+              <p id="poTempHint" class="text-sm text-stone-600">90–96°C · just off boil</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-600">Bloom water</p>
+              <p id="poBloom" class="mt-1 font-semibold">31 g water</p>
+              <p class="text-sm text-stone-600">2× coffee weight · 45 s</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-600">Drawdown time</p>
+              <p id="poTime" class="mt-1 font-semibold">2:30–3:15</p>
+              <p id="poTimeHint" class="text-sm text-stone-600">total brew duration</p>
+            </div>
+          </div>
+          <ol id="poSteps" class="mt-4 space-y-1.5 text-sm text-stone-700 list-decimal pl-5">
+            <li><strong>0:00–0:45:</strong> Rinse the V60 filter, add 15.6 g coffee, and pour 31 g water to wet all grounds.</li>
+            <li><strong>0:45–1:15:</strong> Pour in slow concentric spirals until the scale reads 150 g.</li>
+            <li><strong>1:15–1:45:</strong> Pour gently to your final target of 250 g without hitting the paper walls.</li>
+            <li><strong>1:45–3:15:</strong> Give the dripper one gentle swirl and let it drain flat around 2:30–3:15.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- POUR OVER RATIO CHART -->
+    <section class="max-w-6xl mx-auto px-4 py-10 border-t border-stone-200">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Pour Over Coffee Ratio Chart by Dripper &amp; Cup Size</h2>
+      <p class="mt-2 text-stone-600 max-w-3xl">
+        Quick-reference doses for single mugs, travel tumblers, and multi-cup Chemex carafes. Tablespoon figures assume <strong>5.3 g per level US tablespoon</strong> of medium-fine ground coffee.
+      </p>
+      <div class="mt-6 overflow-x-auto bg-white rounded-2xl border border-stone-200 shadow-sm">
+        <table class="w-full min-w-[600px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-stone-200 bg-stone-100/80 text-stone-700">
+              <th class="py-3.5 px-4 font-semibold">Serving / Dripper</th>
+              <th class="py-3.5 px-4 font-semibold">Total Water</th>
+              <th class="py-3.5 px-4 font-semibold">Golden 1:16 (Balanced)</th>
+              <th class="py-3.5 px-4 font-semibold">Rich 1:15 (Fuller Body)</th>
+              <th class="py-3.5 px-4 font-semibold">2× Bloom Water</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 text-stone-700">
+            <tr class="bg-amber-50/40">
+              <td class="py-3 px-4 font-medium text-stone-900">1-Cup Hario V60</td>
+              <td class="py-3 px-4">250 ml (8.5 fl oz)</td>
+              <td class="py-3 px-4">15.6 g (2.9 tbsp)</td>
+              <td class="py-3 px-4">16.7 g (3.2 tbsp)</td>
+              <td class="py-3 px-4">31–33 g</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">12 oz Travel Mug / Kalita</td>
+              <td class="py-3 px-4">355 ml (12 fl oz)</td>
+              <td class="py-3 px-4">22.2 g (4.2 tbsp)</td>
+              <td class="py-3 px-4">23.7 g (4.5 tbsp)</td>
+              <td class="py-3 px-4">44–47 g</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">2-Cup V60 / Carafe</td>
+              <td class="py-3 px-4">500 ml (16.9 fl oz)</td>
+              <td class="py-3 px-4">31.3 g (5.9 tbsp)</td>
+              <td class="py-3 px-4">33.3 g (6.3 tbsp)</td>
+              <td class="py-3 px-4">63–67 g</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">6-Cup Chemex (3 Mugs)</td>
+              <td class="py-3 px-4">700 ml (23.7 fl oz)</td>
+              <td class="py-3 px-4">43.8 g (8.3 tbsp)</td>
+              <td class="py-3 px-4">46.7 g (8.8 tbsp)</td>
+              <td class="py-3 px-4">88–93 g</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Japanese Iced (60/40 Split)</td>
+              <td class="py-3 px-4">180 g hot + 120 g ice</td>
+              <td class="py-3 px-4">18.8 g (3.5 tbsp)</td>
+              <td class="py-3 px-4">20.0 g (3.8 tbsp)</td>
+              <td class="py-3 px-4">38–40 g</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RATIO & DRIPPER COMPARISON + TROUBLESHOOTING -->
+    <section class="max-w-6xl mx-auto px-4 py-10 border-t border-stone-200 space-y-10">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+          <h2 class="text-xl font-bold">1:15 vs 1:16 vs 1:17 — Picking the Right Pour Over Ratio</h2>
+          <p class="mt-3 text-sm text-stone-700 leading-relaxed">
+            Because paper filters trap coffee oils and fine silt, pour over extracts more cleanly than immersion brewers. Small ratio shifts change sweetness and clarity quickly:
+          </p>
+          <ul class="mt-4 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <li><strong class="text-stone-900">1:16 (Daily Standard):</strong> Start here for washed single-origins and medium roasts. It balances bright acidity with syrupy sweetness without masking delicate notes.</li>
+            <li><strong class="text-stone-900">1:15 (Richer / Iced / Dark Roasts):</strong> Higher coffee concentration adds caramel weight, cuts cleanly through a splash of milk, and keeps Japanese iced coffee from tasting diluted as ice melts.</li>
+            <li><strong class="text-stone-900">1:17 (Light &amp; Tea-Like):</strong> Ideal for dense, high-elevation floral coffees (like washed Ethiopian beans) brewed with water at 203–205°F (95–96°C).</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+          <h2 class="text-xl font-bold">V60 vs. Chemex vs. Kalita Wave: Grind &amp; Filter Rules</h2>
+          <ul class="mt-4 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <li><strong class="text-stone-900">Hario V60 (Cone, Thin Paper):</strong> Fast drainage rewards a <strong>medium-fine grind</strong> (table salt) and gentle spiral pours. Always pre-wet the filter so no papery taste reaches your mug.</li>
+            <li><strong class="text-stone-900">Chemex (Cone, Thick Bonded Paper):</strong> Thick filters strip almost all oils and slow down water flow. Keep the 1:16 ratio, grind <strong>medium-coarse</strong> (like kosher salt), and expect a 3:45–4:30 drawdown on 500–700 ml batches.</li>
+            <li><strong class="text-stone-900">Kalita Wave (Flat Bottom, 3 Holes):</strong> Naturally slows drawdown for an even bed. Use a <strong>medium grind</strong> and split water into two or three controlled center-spiral pulses.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- BARISTA TROUBLESHOOTING -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <h2 class="text-2xl font-bold tracking-tight">Barista Pour Over Dial-In: Fix Sour, Bitter, or Slow Brews</h2>
+        <p class="mt-2 text-stone-600 text-sm sm:text-base max-w-3xl">
+          When a cup misses the mark, lock your 1:16 ratio first and change only grind size or water temperature. Changing dose, grind, and pour speed all at once makes it impossible to tell what helped.
+        </p>
+        <div class="mt-5 grid md:grid-cols-3 gap-5 text-sm text-stone-700 leading-relaxed">
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <h3 class="font-bold text-stone-900 text-base">Sour, thin, or finished under 2:10</h3>
+            <p class="mt-1.5">Water ran through too fast and under-extracted sugars. <strong>Fix:</strong> Grind two clicks finer, pour hotter water (up to 205°F / 96°C for light roasts), and ensure all dry pockets get wet during the 45 s bloom.</p>
+          </div>
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <h3 class="font-bold text-stone-900 text-base">Bitter, dry, or chalky aftertaste</h3>
+            <p class="mt-1.5">Over-extraction pulled harsh tannins from the bed. <strong>Fix:</strong> Grind slightly coarser so drawdown lands near 2:45–3:15, or drop water temperature to 195–198°F (90–92°C) for medium-dark beans.</p>
+          </div>
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <h3 class="font-bold text-stone-900 text-base">Choked filter stalling past 4:30</h3>
+            <p class="mt-1.5">Grinder fines clogged the paper cone or heavy agitation drove dust to the bottom. <strong>Fix:</strong> Grind coarser, skip aggressive stirring, and avoid pouring directly down the paper sides.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQS -->
+      <div class="max-w-3xl space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Pour Over Ratio FAQs</h2>
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">What is the best coffee to water ratio for pour over?</h3>
+          <p class="mt-1.5 text-stone-700 leading-relaxed">
+            <strong>1:16 (1 gram of coffee per 16 grams of water)</strong> is the most reliable starting ratio for Hario V60, Chemex, and Kalita Wave. It aligns closely with the Specialty Coffee Association (SCA) Golden Cup range (~55–60 g per liter) and works across nearly every roast profile.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">How many grams of coffee for 1 cup of pour over?</h3>
+          <p class="mt-1.5 text-stone-700 leading-relaxed">
+            For one 250 ml (8.5 fl oz) V60 mug at 1:16, use <strong>15.6 grams of coffee</strong> (or round to 15 g with 240 ml water). For a larger 12 fl oz (355 ml) mug, scale up to <strong>22.2 grams</strong> of coffee.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">Should Chemex use a different ratio than V60?</h3>
+          <p class="mt-1.5 text-stone-700 leading-relaxed">
+            Keep the same <strong>1:16 or 1:15 ratio</strong>, and change your grind size instead of your dose. Because Chemex paper is roughly twice as thick as standard V60 filters, grinding coarser prevents clogging while keeping extraction sweet.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">Can I measure pour over coffee without a scale?</h3>
+          <p class="mt-1.5 text-stone-700 leading-relaxed">
+            Yes. One level US measuring tablespoon holds roughly 5.3 grams of medium-fine ground coffee, so an 8 oz (240 ml) mug takes just under <strong>3 level tablespoons (2.8 tbsp)</strong>. Check our <a href="/pour-over-tbsp" class="font-semibold text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-900">pour over ratio in tablespoons guide</a> for 8 oz, 12 oz, and 16 oz cup tables plus roast-density tweaks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED BREW TOOLS & GUIDES -->
+    <section class="max-w-6xl mx-auto px-4 pb-14 border-t border-stone-200 pt-10">
+      <h2 class="text-2xl font-bold tracking-tight">Related Brew Tools &amp; Guides</h2>
+      <p class="mt-2 text-stone-600">Brewing another method or measuring with spoons instead of a digital scale?</p>
+      <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="/" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-amber-800 bg-amber-100 rounded-full px-2.5 py-0.5">All 7 Methods</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">Coffee to Water Ratio Calculator →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Switch between pour over, auto drip, French press, espresso, AeroPress, and cold brew.</p>
+        </a>
+        <a href="/pour-over-tbsp" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-amber-800 bg-amber-100 rounded-full px-2.5 py-0.5">No-Scale Guide</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">Pour Over Ratio in Tablespoons →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Level tablespoon charts per mug size, light vs. dark roast density tips, and 3 common mistakes.</p>
+        </a>
+        <a href="/french-press" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-stone-600 bg-stone-100 rounded-full px-2.5 py-0.5">Immersion Brewer</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">French Press Coffee Ratio Calculator →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Get exact 1:15 coarse doses for 3-cup, 4-cup, 8-cup (1 L), and 12-cup French presses.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white py-8 text-sm text-stone-600">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 MyCoffeeRatio · Made by a working barista</p>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/" class="hover:text-stone-900 transition">Calculator</a>
+        <a href="/pour-over" class="hover:text-stone-900 transition">Pour Over</a>
+        <a href="/french-press" class="hover:text-stone-900 transition">French Press</a>
+        <a href="/pour-over-tbsp" class="hover:text-stone-900 transition">Pour Over (Tbsp)</a>
+        <a href="/about" class="hover:text-stone-900 transition">About</a>
+        <a href="/privacy" class="hover:text-stone-900 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-stone-900 transition">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const G_PER_TBSP = 5.3;
+    const WATER_UNITS = { g: 1, oz: 29.5735, cup8: 236.588 };
+    const COFFEE_UNITS = { g: 1, tbsp: G_PER_TBSP };
+
+    const DRIPPERS = [
+      {
+        label: 'Hario V60',
+        waterG: 250,
+        ratio: 16,
+        grind: 'Medium-fine',
+        grindHint: 'like table salt',
+        temp: '195–205°F',
+        tempHint: '90–96°C · just off boil',
+        time: '2:30–3:15',
+        timeHint: 'total brew duration',
+        note: 'Hario V60: crisp paper clarity; keep pours steady inside the center ring.'
+      },
+      {
+        label: 'Chemex',
+        waterG: 500,
+        ratio: 16,
+        grind: 'Medium-coarse',
+        grindHint: 'like coarse kosher salt',
+        temp: '200–205°F',
+        tempHint: '93–96°C · thicker bonded paper',
+        time: '3:45–4:30',
+        timeHint: 'longer batch drawdown',
+        note: 'Chemex: thick paper filters slow drawdown, so grind coarser than V60.'
+      },
+      {
+        label: 'Kalita Wave',
+        waterG: 300,
+        ratio: 16,
+        grind: 'Medium',
+        grindHint: 'between salt and beach sand',
+        temp: '198–205°F',
+        tempHint: '92–96°C · even flat-bottom bed',
+        time: '2:45–3:30',
+        timeHint: 'pulse-pour finish',
+        note: 'Kalita Wave: flat 3-hole bed creates forgiving sweetness across 2–3 pulses.'
+      },
+      {
+        label: 'Clever / Switch',
+        waterG: 300,
+        ratio: 15,
+        grind: 'Medium',
+        grindHint: 'like regular sand',
+        temp: '200–205°F',
+        tempHint: '93–96°C · steep then release',
+        time: '3:00–3:30',
+        timeHint: '2:00 steep + 1:00 drain',
+        hybrid: true,
+        note: 'Clever / Switch: add water first, then grounds, for the fastest zero-clog drain.'
+      },
+      {
+        label: 'Japanese Iced',
+        waterG: 300,
+        ratio: 15,
+        grind: 'Medium-fine',
+        grindHint: 'slightly finer than hot V60',
+        temp: '200–205°F',
+        tempHint: '93–96°C · 60% hot over 40% ice',
+        time: '2:15–2:45',
+        timeHint: 'bright flash-chilled finish',
+        iced: true,
+        note: 'Japanese Iced: splits total liquid into 60% hot pour over 40% ice in the carafe.'
+      }
+    ];
+
+    const STRENGTHS = [
+      { label: 'Light 1:17', ratio: 17 },
+      { label: 'Golden 1:16', ratio: 16 },
+      { label: 'Rich 1:15', ratio: 15 },
+      { label: 'Bold 1:14', ratio: 14 }
+    ];
+
+    const state = { dripperIdx: 0, strengthIdx: 1, ratio: 16, waterG: 250, coffeeG: 250 / 16, anchor: 'water' };
+    const $ = id => document.getElementById(id);
+    const fmt = (n, d = 1) => {
+      if (!isFinite(n)) return '';
+      const s = n.toFixed(d);
+      return s.includes('.') ? s.replace(/\.?0+$/, '') : s;
+    };
+    const chipClass = active => 'px-3 py-2 rounded-lg text-sm font-medium border transition ' +
+      (active ? 'bg-amber-700 text-white border-amber-700' : 'bg-white text-stone-700 border-stone-300 hover:border-amber-500');
+
+    function renderChips() {
+      const dr = $('drippers');
+      dr.innerHTML = '';
+      DRIPPERS.forEach((d, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = d.label;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', idx === state.dripperIdx);
+        b.className = chipClass(idx === state.dripperIdx);
+        b.onclick = () => {
+          state.dripperIdx = idx;
+          state.waterG = d.waterG;
+          state.ratio = d.ratio;
+          state.strengthIdx = STRENGTHS.findIndex(s => s.ratio === d.ratio);
+          state.anchor = 'water';
+          renderChips();
+          update();
+        };
+        dr.appendChild(b);
+      });
+
+      const st = $('strengths');
+      st.innerHTML = '';
+      STRENGTHS.forEach((s, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = s.label;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', idx === state.strengthIdx);
+        b.className = chipClass(idx === state.strengthIdx);
+        b.onclick = () => {
+          state.strengthIdx = idx;
+          state.ratio = s.ratio;
+          renderChips();
+          update();
+        };
+        st.appendChild(b);
+      });
+    }
+
+    function recalc() {
+      if (state.anchor === 'water') state.coffeeG = state.waterG / state.ratio;
+      else state.waterG = state.coffeeG * state.ratio;
+    }
+
+    function renderInputs(skip) {
+      const cu = COFFEE_UNITS[$('coffeeUnit').value];
+      const wu = WATER_UNITS[$('waterUnit').value];
+      if (skip !== 'coffee') $('coffee').value = fmt(state.coffeeG / cu, 1);
+      if (skip !== 'water') $('water').value = fmt(state.waterG / wu, $('waterUnit').value === 'cup8' ? 2 : ($('waterUnit').value === 'g' ? 0 : 1));
+      if (skip !== 'ratio') $('ratio').value = fmt(state.ratio, 1);
+    }
+
+    function renderResult() {
+      const d = DRIPPERS[state.dripperIdx] || DRIPPERS[0];
+      $('waterLabel').textContent = d.iced ? 'Total Liquid (Hot + Ice)' : 'Brew Water';
+      $('poGrind').textContent = d.grind;
+      $('poGrindHint').textContent = d.grindHint;
+      $('poTemp').textContent = d.temp;
+      $('poTempHint').textContent = d.tempHint;
+      $('poTime').textContent = d.time;
+      $('poTimeHint').textContent = d.timeHint;
+      $('dripperNote').textContent = d.note;
+
+      if (!(state.coffeeG > 0) || !(state.waterG > 0) || !(state.ratio > 0)) {
+        $('resultMain').textContent = 'Enter an amount above';
+        $('resultSub').textContent = '';
+        return;
+      }
+
+      const c = fmt(state.coffeeG, 1);
+      const totalW = Math.round(state.waterG);
+      const tbsp = fmt(state.coffeeG / G_PER_TBSP, 1);
+      const oz = fmt(state.waterG / WATER_UNITS.oz, 1);
+      const mugs = fmt(state.waterG / WATER_UNITS.cup8, 2);
+
+      let hotG = totalW;
+      let iceG = 0;
+      if (d.iced) {
+        hotG = Math.round(totalW * 0.6);
+        iceG = Math.max(0, totalW - hotG);
+        $('resultMain').textContent = `${c} g coffee · ${hotG} g hot water + ${iceG} g ice`;
+        $('resultSub').textContent = `≈ ${tbsp} tbsp coffee · ${totalW} g (${oz} fl oz) total brew · ${mugs} mugs (8 oz) · ratio 1:${fmt(state.ratio, 1)}`;
+      } else {
+        $('resultMain').textContent = `${c} g coffee + ${totalW} g water`;
+        $('resultSub').textContent = `≈ ${tbsp} tbsp coffee · ${oz} fl oz water · ${mugs} mugs (8 oz) · ratio 1:${fmt(state.ratio, 1)}`;
+      }
+
+      const bloom = Math.min(Math.round(state.coffeeG * 2), Math.round(hotG * 0.5));
+      $('poBloom').textContent = d.hybrid ? 'Not needed' : `${bloom} g water`;
+
+      let steps;
+      if (d.iced) {
+        const mid = Math.max(bloom, Math.round(hotG * 0.65));
+        steps = [
+          `0:00–0:45: Place ${iceG} g ice in the server, rinse the filter first, add ${c} g coffee, and bloom with ${bloom} g hot water.`,
+          `0:45–1:15: Pour hot water in slow spirals until the brewer scale reads ${mid} g.`,
+          `1:15–1:45: Pour remaining hot water up to ${hotG} g total over the ice bed below.`,
+          `1:45–2:45: Swirl the server until ice melts to chill the brew cleanly (${totalW} g total).`
+        ];
+      } else if (d.hybrid) {
+        steps = [
+          `0:00–0:15: Close the valve, rinse the paper filter, and pour ${totalW} g hot water into the dripper first.`,
+          `0:15–0:30: Add ${c} g medium-ground coffee and gently stir all grounds beneath the surface.`,
+          `0:30–2:00: Steep undisturbed with the valve closed so water extracts evenly.`,
+          `2:00–3:15: Open the valve onto your mug and allow a clean drawdown.`
+        ];
+      } else {
+        const mid = Math.max(bloom, Math.round(hotG * 0.6));
+        steps = [
+          `0:00–0:45: Rinse the ${d.label} filter, add ${c} g coffee, and pour ${bloom} g water to wet all grounds.`,
+          `0:45–1:15: Pour in slow concentric spirals until the scale reads ${mid} g.`,
+          `1:15–1:45: Pour gently to your final target of ${hotG} g without hitting the paper walls.`,
+          `1:45–${d.time.split('–')[1] || '3:15'}: Give the dripper one gentle swirl and let it drain flat around ${d.time}.`
+        ];
+      }
+
+      const ol = $('poSteps');
+      ol.innerHTML = '';
+      steps.forEach(t => {
+        const li = document.createElement('li');
+        const idx = t.indexOf(': ');
+        if (idx > -1) {
+          const strong = document.createElement('strong');
+          strong.textContent = t.slice(0, idx + 1);
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(t.slice(idx + 1)));
+        } else {
+          li.textContent = t;
+        }
+        ol.appendChild(li);
+      });
+    }
+
+    function update(skip) { recalc(); renderInputs(skip); renderResult(); }
+
+    $('ratio').addEventListener('input', () => {
+      const v = parseFloat($('ratio').value);
+      state.ratio = v > 0 ? v : NaN;
+      state.strengthIdx = STRENGTHS.findIndex(s => s.ratio === v);
+      renderChips();
+      update('ratio');
+    });
+    $('coffee').addEventListener('input', () => {
+      state.anchor = 'coffee';
+      state.coffeeG = parseFloat($('coffee').value) * COFFEE_UNITS[$('coffeeUnit').value];
+      renderChips();
+      update('coffee');
+    });
+    $('water').addEventListener('input', () => {
+      state.anchor = 'water';
+      state.waterG = parseFloat($('water').value) * WATER_UNITS[$('waterUnit').value];
+      renderChips();
+      update('water');
+    });
+    $('coffeeUnit').addEventListener('change', () => renderInputs());
+    $('waterUnit').addEventListener('change', () => renderInputs());
+
+    renderChips();
+    update();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "28c4059f60374cda95396d807da7492e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
