@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espresso Ratio Calculator: Dose, Yield &amp; Brew Time</title>
+  <meta name="description" content="Free espresso ratio calculator for ristretto (1:1.5), standard 1:2 double shots, and lungo (1:3). Get exact dose, liquid yield, flow rate, and pull times.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mycoffeeratio.com/espresso">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyCoffeeRatio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Espresso Ratio Calculator: Dose, Yield &amp; Brew Time">
+  <meta property="og:description" content="Free espresso ratio calculator for ristretto (1:1.5), standard 1:2 double shots, and lungo (1:3). Get exact dose, liquid yield, flow rate, and pull times.">
+  <meta property="og:url" content="https://mycoffeeratio.com/espresso">
+  <meta property="og:image" content="https://mycoffeeratio.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Espresso Ratio Calculator by MyCoffeeRatio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Espresso Ratio Calculator: Dose, Yield &amp; Brew Time">
+  <meta name="twitter:description" content="Free espresso ratio calculator for ristretto (1:1.5), standard 1:2 double shots, and lungo (1:3). Get exact dose, liquid yield, flow rate, and pull times.">
+  <meta name="twitter:image" content="https://mycoffeeratio.com/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mycoffeeratio.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Espresso Ratio Calculator",
+            "item": "https://mycoffeeratio.com/espresso"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://mycoffeeratio.com/espresso#calculator",
+        "name": "Espresso Ratio Calculator",
+        "url": "https://mycoffeeratio.com/espresso",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Free espresso brew ratio calculator for ristretto (1:1.5), normale (1:2), light roast (1:2.5), lungo (1:3), and 6-bar turbo shots with flow rate diagnostics.",
+        "image": "https://mycoffeeratio.com/og-image.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased">
+
+  <header class="border-b border-stone-200 bg-white/90 backdrop-blur-sm sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <a href="/" class="font-bold text-base sm:text-lg tracking-tight shrink-0">☕ MyCoffeeRatio</a>
+      <nav aria-label="Main navigation" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-stone-600 whitespace-nowrap">
+        <a href="/" class="py-2 inline-block hover:text-amber-800 transition">Calculator</a>
+        <a href="/pour-over" class="py-2 inline-block hover:text-amber-800 transition">Pour Over</a>
+        <a href="/french-press" class="hidden sm:inline-block py-2 hover:text-amber-800 transition">French Press</a>
+        <a href="/cold-brew" class="hidden sm:inline-block py-2 hover:text-amber-800 transition">Cold Brew</a>
+        <a href="/espresso" class="py-2 inline-block text-amber-800 font-semibold">Espresso</a>
+        <a href="/about" class="hidden lg:inline-block py-2 hover:text-amber-800 transition">About</a>
+        <a href="/contact" class="hidden lg:inline-block py-2 hover:text-amber-800 transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + ESPRESSO CALCULATOR -->
+    <section class="max-w-6xl mx-auto px-4 pt-6 pb-10 lg:pt-14 grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+
+      <div class="lg:pt-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-stone-600 mb-3">
+          <a href="/" class="hover:text-amber-800">Home</a> <span aria-hidden="true">/</span> <span class="text-stone-800 font-medium">Espresso</span>
+        </nav>
+        <p class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-100 rounded-full px-3 py-1 mb-4">Espresso Bar Guide · 1:2 Dose-to-Yield</p>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Espresso Ratio Calculator</h1>
+        <p class="mt-3 text-base sm:text-xl text-stone-600 leading-relaxed">
+          Calculate exact dry coffee dose, liquid espresso yield in the cup, average flow rate, and pull times for ristretto, standard 1:2 double shots, lungo, and turbo pulls.
+        </p>
+        <a href="#esp-calculator" class="mt-5 inline-flex items-center gap-2 bg-amber-700 hover:bg-amber-800 text-white font-semibold text-lg rounded-xl px-6 py-3 shadow-sm transition">
+          Dial In My Shot <span aria-hidden="true">↓</span>
+        </a>
+        <div class="mt-6 rounded-xl bg-white border border-stone-200 p-4 text-sm text-stone-700 leading-relaxed">
+          <strong class="text-stone-900">Barista 1:2 rule:</strong> Unlike pour over or French press, espresso ratios measure <strong>dry coffee dose in</strong> against <strong>liquid espresso out</strong>—starting at <strong>18 g ground coffee → 36 g liquid espresso in 25–30 seconds</strong>.
+        </div>
+      </div>
+
+      <!-- DEDICATED ESPRESSO CALCULATOR -->
+      <div id="esp-calculator" class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6 scroll-mt-16">
+        <h2 class="text-lg font-bold mb-3">1. Choose shot style</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="styles" class="flex flex-wrap gap-2" role="radiogroup" aria-label="Espresso shot style"></div>
+          <label class="flex items-center gap-1 ml-auto text-sm text-stone-600">
+            Ratio 1 :
+            <input id="ratio" type="number" inputmode="decimal" min="1" max="5" step="0.1" value="2"
+                   class="w-16 border border-stone-300 rounded-lg px-2 py-1.5 text-center font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </label>
+        </div>
+
+        <h2 class="text-lg font-bold mt-6 mb-3">2. Pick portafilter basket size</h2>
+        <div id="baskets" class="flex flex-wrap gap-2" role="radiogroup" aria-label="Portafilter basket size"></div>
+
+        <h2 class="text-lg font-bold mt-6 mb-1">3. Enter dry dose, liquid yield &amp; pull time</h2>
+        <p class="text-sm text-stone-600 mb-3">Change dose or liquid yield — the other updates automatically.</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="dose" class="block text-sm font-medium text-stone-700 mb-1">Dry Coffee Dose (In)</label>
+            <div class="flex">
+              <input id="dose" type="number" inputmode="decimal" min="0" step="0.5" value="18"
+                     class="w-full min-w-0 border border-stone-300 rounded-l-lg px-3 py-2.5 text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <select id="doseUnit" aria-label="Dose unit" class="w-28 shrink-0 border border-l-0 border-stone-300 rounded-r-lg bg-stone-50 px-2 text-sm">
+                <option value="g">grams (g)</option>
+                <option value="oz">weight oz</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="yieldOut" class="block text-sm font-medium text-stone-700 mb-1">Liquid Espresso Yield (Out)</label>
+            <div class="flex">
+              <input id="yieldOut" type="number" inputmode="decimal" min="0" step="1" value="36"
+                     class="w-full min-w-0 border border-stone-300 rounded-l-lg px-3 py-2.5 text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <select id="yieldUnit" aria-label="Yield unit" class="w-32 shrink-0 border border-l-0 border-stone-300 rounded-r-lg bg-stone-50 px-2 text-sm">
+                <option value="g">grams (g)</option>
+                <option value="floz">fl oz (approx)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3">
+          <label for="pullTime" class="block text-sm font-medium text-stone-700 mb-1">Actual / target pull time (seconds)</label>
+          <div class="flex items-center gap-3">
+            <input id="pullTime" type="number" inputmode="numeric" min="8" max="70" step="1" value="28"
+                   class="w-32 border border-stone-300 rounded-lg px-3 py-2 text-base font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <span class="text-sm text-stone-600">seconds from pump-on (or first drip + pre-infusion)</span>
+          </div>
+        </div>
+
+        <!-- LIVE RECIPE + DIAL-IN CARD -->
+        <div id="result" aria-live="polite" class="mt-5 rounded-xl bg-amber-50 border border-amber-200 p-4">
+          <p id="resultBadge" class="text-sm font-medium text-amber-900">Your Normale (1:2) espresso recipe</p>
+          <p id="resultMain" class="mt-1 text-xl sm:text-2xl font-bold text-stone-900">18 g dose → 36 g liquid espresso</p>
+          <p id="resultSub" class="mt-1 text-sm text-stone-700">Ratio 1:2 · ≈ 1.2 fl oz (excl. crema) · Avg flow 1.3 g/s in 28 s</p>
+          <div class="mt-3 pt-3 border-t border-amber-200/80 space-y-1 text-sm">
+            <p id="dialLine" class="font-semibold text-stone-900">On target (25–30 s): Balanced extraction window. Taste first—nudge yield ±2 g before touching grind.</p>
+            <p id="drinkLine" class="text-amber-900">Drink pairing: Cortado (+43 ml milk) · Flat White (+115 ml milk) · Americano (+126 ml hot water)</p>
+          </div>
+        </div>
+
+        <!-- ESPRESSO BAR SPEC TILES -->
+        <div class="mt-6">
+          <h2 class="text-lg font-bold mb-3">4. Dial-in targets &amp; pull routine</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-600">Grind size</p>
+              <p id="espGrind" class="mt-1 font-semibold">Fine</p>
+              <p id="espGrindHint" class="text-sm text-stone-600">like fine table salt / powdered sugar</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-600">Brew temp</p>
+              <p id="espTemp" class="mt-1 font-semibold">200°F (93°C)</p>
+              <p id="espTempHint" class="text-sm text-stone-600">grouphead PID target</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-600">Target shot time</p>
+              <p id="espTime" class="mt-1 font-semibold">25–30 seconds</p>
+              <p id="espTimeHint" class="text-sm text-stone-600">adjust grind to hit window</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-600">Pump pressure</p>
+              <p id="espPressure" class="mt-1 font-semibold">9 bar</p>
+              <p id="espPressureHint" class="text-sm text-stone-600">steady brew pressure</p>
+            </div>
+          </div>
+          <ol id="espSteps" class="mt-4 space-y-1.5 text-sm text-stone-700 list-decimal pl-5">
+            <li><strong>Dose &amp; prep:</strong> Weigh 18 g fine espresso into a dry basket, rake clumps with a WDT tool, and tamp level.</li>
+            <li><strong>Tare cup &amp; start timer:</strong> Place your prewarmed cup on a 0.1 g scale and engage the pump at 200°F (93°C).</li>
+            <li><strong>Watch the flow:</strong> Look for first dark drops around 5–8 s, merging into a warm honey stream toward 25–30 seconds.</li>
+            <li><strong>Stop at target weight:</strong> Cut the shot around 33–34 g so final drips land right on 36 g liquid espresso.</li>
+          </ol>
+          <p class="mt-3 text-xs text-stone-600">Espresso ratio compares dry coffee dose (g) to liquid espresso in the cup (g). Always stop the shot by weight, not shot-glass volume.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPRESSO RATIO CHART BY BASKET & SHOT STYLE -->
+    <section class="max-w-6xl mx-auto px-4 py-10 border-t border-stone-200">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Espresso Brew Ratio Chart by Basket Size &amp; Shot Style</h2>
+      <p class="mt-2 text-stone-600 max-w-3xl">
+        Quick-reference liquid yields (in grams) for common single, double, and triple portafilter baskets. Keep your dry dose locked to your basket capacity and change liquid yield to shift sweetness, body, and clarity.
+      </p>
+      <div class="mt-6 overflow-x-auto bg-white rounded-2xl border border-stone-200 shadow-sm">
+        <table class="w-full min-w-[640px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-stone-200 bg-stone-100/80 text-stone-700">
+              <th class="py-3.5 px-4 font-semibold">Basket / Dry Dose</th>
+              <th class="py-3.5 px-4 font-semibold">Ristretto (1:1.5)</th>
+              <th class="py-3.5 px-4 font-semibold">Normale (1:2)</th>
+              <th class="py-3.5 px-4 font-semibold">Light Roast (1:2.5)</th>
+              <th class="py-3.5 px-4 font-semibold">Lungo (1:3)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 text-stone-700">
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Single Basket · 9 g</td>
+              <td class="py-3 px-4">13.5 g (25–32 s)</td>
+              <td class="py-3 px-4">18 g (25–30 s)</td>
+              <td class="py-3 px-4">22.5 g (27–33 s)</td>
+              <td class="py-3 px-4">27 g (30–38 s)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Traditional Double · 15 g</td>
+              <td class="py-3 px-4">22.5 g (25–32 s)</td>
+              <td class="py-3 px-4">30 g (25–30 s)</td>
+              <td class="py-3 px-4">37.5 g (27–33 s)</td>
+              <td class="py-3 px-4">45 g (30–38 s)</td>
+            </tr>
+            <tr class="bg-amber-50/40">
+              <td class="py-3 px-4 font-medium text-stone-900">Standard Double · 18 g</td>
+              <td class="py-3 px-4">27 g (25–32 s)</td>
+              <td class="py-3 px-4">36 g (25–30 s)</td>
+              <td class="py-3 px-4">45 g (27–33 s)</td>
+              <td class="py-3 px-4">54 g (30–38 s)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Modern Double · 20 g</td>
+              <td class="py-3 px-4">30 g (25–32 s)</td>
+              <td class="py-3 px-4">40 g (25–30 s)</td>
+              <td class="py-3 px-4">50 g (27–33 s)</td>
+              <td class="py-3 px-4">60 g (30–38 s)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Triple Basket · 22 g</td>
+              <td class="py-3 px-4">33 g (25–32 s)</td>
+              <td class="py-3 px-4">44 g (25–30 s)</td>
+              <td class="py-3 px-4">55 g (27–33 s)</td>
+              <td class="py-3 px-4">66 g (30–38 s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WEIGHT VS VOLUME + ROAST MATCHING -->
+    <section class="max-w-6xl mx-auto px-4 py-10 border-t border-stone-200 space-y-10">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+          <h2 class="text-xl font-bold">Why Baristas Weigh Espresso in Grams (Not Shot Glasses)</h2>
+          <p class="mt-3 text-sm text-stone-700 leading-relaxed">
+            Old espresso guides called for "2 ounces in 25 seconds," which breaks down fast once you switch roasters or bean ages:
+          </p>
+          <ul class="mt-4 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <li><strong class="text-stone-900">Crema is mostly gas bubbles:</strong> Beans roasted 5 days ago pour huge, foamy crema that fills a 2 fl oz line while holding only 24 g of actual liquid espresso.</li>
+            <li><strong class="text-stone-900">Same weight, consistent flavor:</strong> A 36 g liquid shot from fresh beans and a 36 g shot from 3-week-old beans contain nearly identical beverage mass and extraction strength.</li>
+            <li><strong class="text-stone-900">Stop 2 g early:</strong> Most home pumps drip 1.5–2.5 g after you cut the switch, so hitting stop at 34 g lands right on your 36 g target.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+          <h2 class="text-xl font-bold">Matching Espresso Ratio to Roast Level</h2>
+          <ul class="mt-4 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <li><strong class="text-stone-900">Dark Roasts (1:1.5 to 1:1.8 Ristretto):</strong> Porous dark beans extract easily and turn bitter if pushed long. Shorter ratios keep dark chocolate and caramel sweetness upfront, especially under steamed milk.</li>
+            <li><strong class="text-stone-900">Medium Roasts (1:2 Normale):</strong> The classic specialty benchmark—balanced acidity, syrupy body, and clean sweetness for straight shots, cortados, and flat whites.</li>
+            <li><strong class="text-stone-900">Light &amp; Nordic Roasts (1:2.2 to 1:3):</strong> Dense light beans resist extraction. Running a longer yield or a 6-bar <strong>1:3 turbo shot</strong> dissolves bright fruit sugars without choking the puck.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- BARISTA TROUBLESHOOTING -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <h2 class="text-2xl font-bold tracking-tight">Barista Espresso Dial-In Troubleshooting: Fix Sour, Bitter, or Channeling Shots</h2>
+        <p class="mt-2 text-stone-600 text-sm sm:text-base max-w-3xl">
+          Lock your dry dose to fit your basket cleanly (leaving ~2 mm headspace below the shower screen), then tune ratio and grind size one change at a time.
+        </p>
+        <div class="mt-5 grid md:grid-cols-3 gap-5 text-sm text-stone-700 leading-relaxed">
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <h3 class="font-bold text-stone-900 text-base">Sour, salty, or gushing (&lt;22 s)</h3>
+            <p class="mt-1.5">Water raced through the puck before sweet sugars dissolved. <strong>Fix:</strong> Grind one notch finer to slow flow into 25–30 s, or pull a longer 1:2.2–1:2.5 yield on dense light roasts.</p>
+          </div>
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <h3 class="font-bold text-stone-900 text-base">Bitter, dry, or choking (&gt;36 s)</h3>
+            <p class="mt-1.5">Grounds packed too tightly, trapping water and pulling harsh tannins. <strong>Fix:</strong> Grind slightly coarser, or trim your target ratio down to 1:1.7–1:1.8 on dark roasts.</p>
+          </div>
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <h3 class="font-bold text-stone-900 text-base">Spraying or sour-bitter shots</h3>
+            <p class="mt-1.5">Water drilled high-speed channels through dry clumps while leaving other coffee untouched. <strong>Fix:</strong> Break clumps with WDT before tamping, or try a coarser 6-bar 1:3 turbo pull.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQS -->
+      <div class="max-w-3xl space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Espresso Ratio FAQs</h2>
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">What is the golden ratio for espresso?</h3>
+          <p class="mt-1.5 text-stone-700 leading-relaxed">
+            The standard starting ratio for espresso is <strong>1:2 by weight</strong>—1 gram of finely ground coffee in the portafilter for 2 grams of liquid espresso in the cup (for example, 18 g in to 36 g out in 25–30 seconds).
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">How many grams of coffee for a double shot of espresso?</h3>
+          <p class="mt-1.5 text-stone-700 leading-relaxed">
+            Most modern double baskets hold <strong>18 to 20 grams of dry coffee</strong>, yielding <strong>36 to 40 grams of liquid espresso</strong> at a 1:2 ratio. Older European machines often use smaller 14–16 g double baskets (28–32 g out).
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">What is the difference between ristretto, normale, and lungo?</h3>
+          <p class="mt-1.5 text-stone-700 leading-relaxed">
+            All three start from the same basket dose and change liquid yield: a <strong>ristretto (1:1.5)</strong> stops early for syrupy body and chocolate notes, a <strong>normale (1:2)</strong> balances sweetness and clarity, and a <strong>lungo (1:3)</strong> runs longer for a lighter, higher-extraction cup.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">Should I adjust grind size or brew ratio first when dialing in?</h3>
+          <p class="mt-1.5 text-stone-700 leading-relaxed">
+            Keep your dry dose fixed to your basket, adjust <strong>grind size first</strong> until a 1:2 shot runs near 25–30 seconds, and then fine-tune <strong>liquid yield</strong> (±2–4 g) to balance sourness or bitterness—much like locking 1:16 first on our <a href="/pour-over" class="font-semibold text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-900">pour over coffee ratio calculator</a> or 1:15 on our <a href="/french-press" class="font-semibold text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-900">French press coffee ratio calculator</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED BREW TOOLS & GUIDES -->
+    <section class="max-w-6xl mx-auto px-4 pb-14 border-t border-stone-200 pt-10">
+      <h2 class="text-2xl font-bold tracking-tight">Related Brew Tools &amp; Guides</h2>
+      <p class="mt-2 text-stone-600">Brewing filter coffee, cold brew concentrate, or French press today?</p>
+      <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="/" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-amber-800 bg-amber-100 rounded-full px-2.5 py-0.5">All 7 Methods</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">Coffee to Water Ratio Calculator →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Switch between pour over, auto drip, French press, espresso, AeroPress, and cold brew.</p>
+        </a>
+        <a href="/pour-over" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-amber-800 bg-amber-100 rounded-full px-2.5 py-0.5">Filter Brewer</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">Pour Over Ratio Calculator →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">V60, Chemex, and Kalita Wave 1:16 doses with live bloom and timed scale pour targets.</p>
+        </a>
+        <a href="/french-press" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-stone-600 bg-stone-100 rounded-full px-2.5 py-0.5">Full Immersion</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">French Press Ratio Calculator →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Exact 1:15 coarse doses for 3-cup, 4-cup, 8-cup (1 L), and 12-cup presses.</p>
+        </a>
+        <a href="/cold-brew" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-stone-600 bg-stone-100 rounded-full px-2.5 py-0.5">Cold Steep</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">Cold Brew Ratio Calculator →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">1:5 concentrate and 1:10 ready-to-drink batches with strained yield &amp; dilution math.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white py-8 text-sm text-stone-600">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 MyCoffeeRatio · Made by a working barista</p>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/" class="hover:text-stone-900 transition">Calculator</a>
+        <a href="/pour-over" class="hover:text-stone-900 transition">Pour Over</a>
+        <a href="/french-press" class="hover:text-stone-900 transition">French Press</a>
+        <a href="/cold-brew" class="hover:text-stone-900 transition">Cold Brew</a>
+        <a href="/espresso" class="hover:text-stone-900 transition">Espresso</a>
+        <a href="/pour-over-tbsp" class="hover:text-stone-900 transition">Pour Over (Tbsp)</a>
+        <a href="/about" class="hover:text-stone-900 transition">About</a>
+        <a href="/privacy" class="hover:text-stone-900 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-stone-900 transition">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const DOSE_UNITS = { g: 1, oz: 28.3495 };
+    const YIELD_UNITS = { g: 1, floz: 29.5735 };
+
+    const STYLES = [
+      { label: 'Ristretto (1:1.5)', name: 'Ristretto (1:1.5)', ratio: 1.5, minT: 25, maxT: 32, temp: '198–200°F (92–93°C)', pressure: '9 bar', grind: 'Extra-fine', grindHint: 'slightly finer than table salt' },
+      { label: 'Normale (1:2)', name: 'Normale (1:2)', ratio: 2, minT: 25, maxT: 30, temp: '200°F (93°C)', pressure: '9 bar', grind: 'Fine', grindHint: 'like fine table salt / powdered sugar' },
+      { label: 'Light Roast (1:2.5)', name: 'Light Roast (1:2.5)', ratio: 2.5, minT: 27, maxT: 33, temp: '201–203°F (94–95°C)', pressure: '9 bar', grind: 'Fine', grindHint: 'high-extraction washed single origins' },
+      { label: 'Lungo (1:3)', name: 'Lungo (1:3)', ratio: 3, minT: 30, maxT: 38, temp: '198–200°F (92–93°C)', pressure: '9 bar', grind: 'Fine-medium', grindHint: 'slightly coarser to avoid bitterness' },
+      { label: 'Turbo (1:3 · 6 bar)', name: 'Turbo (1:3 · 6 bar)', ratio: 3, minT: 15, maxT: 20, temp: '200–201°F (93–94°C)', pressure: '6 bar', grind: 'Medium-fine', grindHint: 'coarser espresso grind, low channeling' }
+    ];
+
+    const BASKETS = [
+      { label: 'Single (9 g)', doseG: 9 },
+      { label: '18 g Double', doseG: 18 },
+      { label: '20 g Double', doseG: 20 },
+      { label: '22 g Triple', doseG: 22 }
+    ];
+
+    const DEFAULT_STYLE = { name: 'Custom espresso', minT: 25, maxT: 32, temp: '198–202°F (92–94°C)', pressure: '9 bar', grind: 'Fine', grindHint: 'adjust grind so total shot finishes in 25–32 s' };
+
+    const state = { styleIdx: 1, basketIdx: 1, ratio: 2, doseG: 18, yieldG: 36, pullTime: 28, anchor: 'dose' };
+    const $ = id => document.getElementById(id);
+    const fmt = (n, d = 1) => {
+      if (!isFinite(n)) return '';
+      const s = n.toFixed(d);
+      return s.includes('.') ? s.replace(/\.?0+$/, '') : s;
+    };
+    const r0 = n => Math.round(n);
+    const chipClass = active => 'px-3 py-2 rounded-lg text-sm font-medium border transition ' +
+      (active ? 'bg-amber-700 text-white border-amber-700' : 'bg-white text-stone-700 border-stone-300 hover:border-amber-500');
+
+    function getActiveStyle() {
+      return state.styleIdx >= 0 ? STYLES[state.styleIdx] : { ...DEFAULT_STYLE, name: `Custom (1:${fmt(state.ratio, 1)})` };
+    }
+
+    function renderChips() {
+      const st = $('styles');
+      st.innerHTML = '';
+      STYLES.forEach((s, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = s.label;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', idx === state.styleIdx);
+        b.className = chipClass(idx === state.styleIdx);
+        b.onclick = () => {
+          state.styleIdx = idx;
+          state.ratio = s.ratio;
+          state.pullTime = Math.round((s.minT + s.maxT) / 2);
+          renderChips();
+          update();
+        };
+        st.appendChild(b);
+      });
+
+      const ba = $('baskets');
+      ba.innerHTML = '';
+      BASKETS.forEach((item, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = item.label;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', idx === state.basketIdx);
+        b.className = chipClass(idx === state.basketIdx);
+        b.onclick = () => {
+          state.basketIdx = idx;
+          state.doseG = item.doseG;
+          state.anchor = 'dose';
+          renderChips();
+          update();
+        };
+        ba.appendChild(b);
+      });
+    }
+
+    function recalc() {
+      if (state.anchor === 'dose') state.yieldG = state.doseG * state.ratio;
+      else state.doseG = state.yieldG / state.ratio;
+    }
+
+    function renderInputs(skip) {
+      const duKey = $('doseUnit').value;
+      const yuKey = $('yieldUnit').value;
+      const du = DOSE_UNITS[duKey];
+      const yu = YIELD_UNITS[yuKey];
+      if (skip !== 'dose') $('dose').value = fmt(state.doseG / du, duKey === 'oz' ? 2 : 1);
+      if (skip !== 'yieldOut') $('yieldOut').value = fmt(state.yieldG / yu, yuKey === 'floz' ? 2 : 1);
+      if (skip !== 'ratio') $('ratio').value = fmt(state.ratio, 1);
+      if (skip !== 'pullTime') $('pullTime').value = isFinite(state.pullTime) ? fmt(state.pullTime, 0) : '';
+    }
+
+    function renderResult() {
+      const style = getActiveStyle();
+
+      $('espGrind').textContent = style.grind;
+      $('espGrindHint').textContent = style.grindHint;
+      $('espTemp').textContent = style.temp;
+      $('espTempHint').textContent = 'grouphead PID target';
+      $('espTime').textContent = `${style.minT}–${style.maxT} seconds`;
+      $('espTimeHint').textContent = style.pressure === '6 bar' ? 'fast, low-pressure flow' : 'adjust grind to hit window';
+      $('espPressure').textContent = style.pressure;
+      $('espPressureHint').textContent = style.pressure === '6 bar' ? 'reduced-pressure turbo' : 'steady brew pressure';
+
+      if (!(state.doseG > 0) || !(state.yieldG > 0) || !(state.ratio > 0)) {
+        $('resultBadge').textContent = 'Your espresso recipe';
+        $('resultMain').textContent = 'Enter a dose or yield above';
+        $('resultSub').textContent = '';
+        $('dialLine').textContent = '';
+        $('drinkLine').textContent = '';
+        return;
+      }
+
+      const d = fmt(state.doseG, 1);
+      const y = fmt(state.yieldG, 1);
+      const r = fmt(state.ratio, 1);
+      const floz = fmt(state.yieldG / YIELD_UNITS.floz, 2);
+      const hasTime = state.pullTime > 0;
+      const flow = hasTime ? fmt(state.yieldG / state.pullTime, 1) : '';
+
+      $('resultBadge').textContent = `Your ${style.name} espresso recipe`;
+      $('resultMain').textContent = `${d} g dose → ${y} g liquid espresso`;
+      $('resultSub').textContent = hasTime
+        ? `Ratio 1:${r} · ≈ ${floz} fl oz (excl. crema) · Avg flow ${flow} g/s in ${fmt(state.pullTime, 0)} s`
+        : `Ratio 1:${r} · ≈ ${floz} fl oz (excl. crema) · Target ${style.minT}–${style.maxT} s`;
+
+      if (!hasTime) {
+        $('dialLine').textContent = `Enter your actual pull time in seconds to diagnose flow rate and grind adjustment (target ${style.minT}–${style.maxT} s).`;
+      } else if (state.pullTime < style.minT) {
+        $('dialLine').textContent = `Running fast (${fmt(state.pullTime, 0)} s vs ${style.minT}–${style.maxT} s): Likely sour or thin — grind finer to increase puck resistance.`;
+      } else if (state.pullTime > style.maxT) {
+        $('dialLine').textContent = `Running slow (${fmt(state.pullTime, 0)} s vs ${style.minT}–${style.maxT} s): Risk of bitter/astringent finish — grind coarser or trim yield.`;
+      } else {
+        $('dialLine').textContent = `On target (${style.minT}–${style.maxT} s): Balanced extraction window. Taste first—nudge yield ±2 g before touching grind.`;
+      }
+
+      $('drinkLine').textContent = `Drink pairing: Cortado (+${r0(state.yieldG * 1.2)} ml milk) · Flat White (+${r0(state.yieldG * 3.2)} ml milk) · Americano (+${r0(state.yieldG * 3.5)} ml hot water)`;
+
+      const cutAt = fmt(Math.max(1, state.yieldG - 2), 1);
+      const steps = [
+        `Dose & prep: Weigh ${d} g ${style.grind.toLowerCase()} espresso into a dry basket, rake clumps with a WDT tool, and tamp level.`,
+        `Tare cup & start timer: Place your prewarmed cup on a 0.1 g scale and engage the pump at ${style.temp} (${style.pressure}).`,
+        `Watch the flow: Look for first dark drops around 5–8 s, merging into an even stream toward ${style.minT}–${style.maxT} seconds.`,
+        `Stop at target weight: Cut the shot around ${cutAt} g so final drips land right on ${y} g liquid espresso.`
+      ];
+
+      const ol = $('espSteps');
+      ol.innerHTML = '';
+      steps.forEach(t => {
+        const li = document.createElement('li');
+        const idx = t.indexOf(': ');
+        if (idx > -1) {
+          const strong = document.createElement('strong');
+          strong.textContent = t.slice(0, idx + 1);
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(t.slice(idx + 1)));
+        } else {
+          li.textContent = t;
+        }
+        ol.appendChild(li);
+      });
+    }
+
+    function update(skip) { recalc(); renderInputs(skip); renderResult(); }
+
+    $('ratio').addEventListener('input', () => {
+      const v = parseFloat($('ratio').value);
+      state.ratio = v > 0 ? v : NaN;
+      if (state.styleIdx >= 0 && STYLES[state.styleIdx] && STYLES[state.styleIdx].ratio === v) {
+        // Keep current style when two styles share the same ratio (e.g. Lungo & Turbo at 1:3)
+      } else {
+        state.styleIdx = STYLES.findIndex(s => s.ratio === v);
+      }
+      renderChips();
+      update('ratio');
+    });
+    $('dose').addEventListener('input', () => {
+      state.anchor = 'dose';
+      state.doseG = parseFloat($('dose').value) * DOSE_UNITS[$('doseUnit').value];
+      state.basketIdx = BASKETS.findIndex(b => Math.abs(b.doseG - state.doseG) < 0.05);
+      renderChips();
+      update('dose');
+    });
+    $('yieldOut').addEventListener('input', () => {
+      state.anchor = 'yield';
+      state.yieldG = parseFloat($('yieldOut').value) * YIELD_UNITS[$('yieldUnit').value];
+      state.basketIdx = -1;
+      renderChips();
+      update('yieldOut');
+    });
+    $('pullTime').addEventListener('input', () => {
+      const t = parseFloat($('pullTime').value);
+      state.pullTime = t > 0 ? t : NaN;
+      renderResult();
+    });
+    $('doseUnit').addEventListener('change', () => renderInputs());
+    $('yieldUnit').addEventListener('change', () => renderInputs());
+
+    renderChips();
+    update();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "28c4059f60374cda95396d807da7492e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
