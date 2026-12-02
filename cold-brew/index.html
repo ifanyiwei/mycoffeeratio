@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cold Brew Ratio Calculator: Concentrate, Dilution &amp; 1L</title>
+  <meta name="description" content="Dial in 1:5 cold brew concentrate or 1:10 ready-to-drink batches in grams, tablespoons, liters, and cups—with strained yield after 2x water absorption.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mycoffeeratio.com/cold-brew">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyCoffeeRatio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Cold Brew Ratio Calculator: Concentrate, Dilution &amp; 1L">
+  <meta property="og:description" content="Dial in 1:5 cold brew concentrate or 1:10 ready-to-drink batches in grams, tablespoons, liters, and cups—with strained yield after 2x water absorption.">
+  <meta property="og:url" content="https://mycoffeeratio.com/cold-brew">
+  <meta property="og:image" content="https://mycoffeeratio.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cold Brew Ratio Calculator by MyCoffeeRatio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cold Brew Ratio Calculator: Concentrate, Dilution &amp; 1L">
+  <meta name="twitter:description" content="Dial in 1:5 cold brew concentrate or 1:10 ready-to-drink batches in grams, tablespoons, liters, and cups—with strained yield after 2x water absorption.">
+  <meta name="twitter:image" content="https://mycoffeeratio.com/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mycoffeeratio.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cold Brew Ratio Calculator",
+            "item": "https://mycoffeeratio.com/cold-brew"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://mycoffeeratio.com/cold-brew#calculator",
+        "name": "Cold Brew Ratio Calculator",
+        "url": "https://mycoffeeratio.com/cold-brew",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Free cold brew coffee ratio calculator for 1:4 to 1:6 concentrate and 1:8 to 1:12 ready-to-drink batches with strained liquid yield and dilution math.",
+        "image": "https://mycoffeeratio.com/og-image.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased">
+
+  <header class="border-b border-stone-200 bg-white/90 backdrop-blur-sm sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <a href="/" class="font-bold text-base sm:text-lg tracking-tight shrink-0">☕ MyCoffeeRatio</a>
+      <nav aria-label="Main navigation" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-stone-600 whitespace-nowrap">
+        <a href="/" class="py-2 inline-block hover:text-amber-800 transition">Calculator</a>
+        <a href="/pour-over" class="py-2 inline-block hover:text-amber-800 transition">Pour Over</a>
+        <a href="/french-press" class="hidden sm:inline-block py-2 hover:text-amber-800 transition">French Press</a>
+        <a href="/cold-brew" class="py-2 inline-block text-amber-800 font-semibold">Cold Brew</a>
+        <a href="/about" class="hidden md:inline-block py-2 hover:text-amber-800 transition">About</a>
+        <a href="/contact" class="hidden md:inline-block py-2 hover:text-amber-800 transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + COLD BREW CALCULATOR -->
+    <section class="max-w-6xl mx-auto px-4 pt-6 pb-10 lg:pt-14 grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+
+      <div class="lg:pt-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-stone-600 mb-3">
+          <a href="/" class="hover:text-amber-800">Home</a> <span aria-hidden="true">/</span> <span class="text-stone-800 font-medium">Cold Brew</span>
+        </nav>
+        <p class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-100 rounded-full px-3 py-1 mb-4">Cold Steep Guide · 1:5 Concentrate &amp; 1:10 RTD</p>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Cold Brew Ratio Calculator</h1>
+        <p class="mt-3 text-base sm:text-xl text-stone-600 leading-relaxed">
+          Dial in exact extra-coarse coffee grams, tablespoons, liters, and cups for 1:5 cold brew concentrate or 1:10 ready-to-drink batches—complete with strained yield after 2x water absorption and per-glass dilution math.
+        </p>
+        <a href="#cb-calculator" class="mt-5 inline-flex items-center gap-2 bg-amber-700 hover:bg-amber-800 text-white font-semibold text-lg rounded-xl px-6 py-3 shadow-sm transition">
+          Calculate Cold Brew Batch <span aria-hidden="true">↓</span>
+        </a>
+        <div class="mt-6 rounded-xl bg-white border border-stone-200 p-4 text-sm text-stone-700 leading-relaxed">
+          <strong class="text-stone-900">Barista 1L rule:</strong> For a <strong>1-liter (1,000 ml)</strong> pitcher, steep <strong>200 g coarse coffee (1:5)</strong> to yield ~600 ml concentrate for 1:1 dilution, or <strong>100 g coffee (1:10)</strong> to yield ~800 ml ready-to-drink cold brew.
+        </div>
+      </div>
+
+      <!-- DEDICATED COLD BREW CALCULATOR -->
+      <div id="cb-calculator" class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6 scroll-mt-16">
+        <h2 class="text-lg font-bold mb-3">1. Choose cold brew style</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="styles" class="flex flex-wrap gap-2" role="radiogroup" aria-label="Cold brew style"></div>
+          <label class="flex items-center gap-1 ml-auto text-sm text-stone-600">
+            Ratio 1 :
+            <input id="ratio" type="number" inputmode="decimal" min="3" max="18" step="0.5" value="5"
+                   class="w-16 border border-stone-300 rounded-lg px-2 py-1.5 text-center font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </label>
+        </div>
+
+        <h2 class="text-lg font-bold mt-6 mb-3">2. Pick container water volume</h2>
+        <div id="batches" class="flex flex-wrap gap-2" role="radiogroup" aria-label="Container water size"></div>
+
+        <h2 class="text-lg font-bold mt-6 mb-1">3. Enter coarse coffee <span class="font-normal text-stone-600">or</span> cold water</h2>
+        <p class="text-sm text-stone-600 mb-3">Change either box — the other updates automatically.</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="coffee" class="block text-sm font-medium text-stone-700 mb-1">Coarse Coffee</label>
+            <div class="flex">
+              <input id="coffee" type="number" inputmode="decimal" min="0" step="1" value="200"
+                     class="w-full min-w-0 border border-stone-300 rounded-l-lg px-3 py-2.5 text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <select id="coffeeUnit" aria-label="Coffee unit" class="w-24 shrink-0 border border-l-0 border-stone-300 rounded-r-lg bg-stone-50 px-2 text-sm">
+                <option value="g">grams</option>
+                <option value="tbsp">tbsp</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="water" class="block text-sm font-medium text-stone-700 mb-1">Cold Water Added</label>
+            <div class="flex">
+              <input id="water" type="number" inputmode="decimal" min="0" step="10" value="1000"
+                     class="w-full min-w-0 border border-stone-300 rounded-l-lg px-3 py-2.5 text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <select id="waterUnit" aria-label="Water unit" class="w-32 shrink-0 border border-l-0 border-stone-300 rounded-r-lg bg-stone-50 px-2 text-sm">
+                <option value="g">g / ml</option>
+                <option value="l">liters (L)</option>
+                <option value="oz">fl oz</option>
+                <option value="cup8">cups (8 oz)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULT + STRAINED YIELD & DILUTION -->
+        <div id="result" aria-live="polite" class="mt-5 rounded-xl bg-amber-50 border border-amber-200 p-4">
+          <p id="resultBadge" class="text-sm font-medium text-amber-900">Your cold brew concentrate batch</p>
+          <p id="resultMain" class="mt-1 text-xl sm:text-2xl font-bold text-stone-900">200 g coffee + 1000 g cold water</p>
+          <p id="resultSub" class="mt-1 text-sm text-stone-700">≈ 37.7 tbsp coffee · 1 L (33.8 fl oz) water added · ratio 1:5</p>
+          <div class="mt-3 pt-3 border-t border-amber-200/80 space-y-1 text-sm">
+            <p id="yieldLine" class="font-semibold text-stone-900">Strained liquid yield: ≈ 600 ml (20.3 fl oz) after ~400 ml ground absorption</p>
+            <p id="dilutionLine" class="text-amber-900">Dilution: Mix 1:1 with water or milk (e.g., 120 ml concentrate + 120 ml milk over ice ≈ 5 glasses).</p>
+          </div>
+        </div>
+
+        <!-- COLD STEEP SPEC TILES -->
+        <div class="mt-6">
+          <h2 class="text-lg font-bold mb-3">4. Steep &amp; filtration checklist</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-600">Grind size</p>
+              <p class="mt-1 font-semibold">Extra-coarse</p>
+              <p class="text-sm text-stone-600">cracked peppercorns</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-600">Steep temp</p>
+              <p class="mt-1 font-semibold">65–72°F or Fridge</p>
+              <p class="text-sm text-stone-600">18–22°C counter · 4°C chill</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-600">Steep time</p>
+              <p id="cbTime" class="mt-1 font-semibold">14–16 hours</p>
+              <p id="cbTimeHint" class="text-sm text-stone-600">18–20 hrs if refrigerated</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-stone-600">Fridge shelf life</p>
+              <p id="cbShelf" class="mt-1 font-semibold">Up to 14 days</p>
+              <p id="cbShelfHint" class="text-sm text-stone-600">sealed jar, undiluted</p>
+            </div>
+          </div>
+          <ol id="cbSteps" class="mt-4 space-y-1.5 text-sm text-stone-700 list-decimal pl-5">
+            <li><strong>Combine:</strong> Add 200 g extra-coarse coffee to your jar or pitcher and pour 1000 g cold filtered water over the grounds.</li>
+            <li><strong>Wet the crust (0:30):</strong> Stir gently, then press floating grounds down once after 30 minutes so the entire bed extracts evenly.</li>
+            <li><strong>Steep covered:</strong> Leave 14–16 hours on a cool counter (or 18–20 hours in the fridge) out of direct sunlight.</li>
+            <li><strong>Double-strain:</strong> Pour through a mesh sieve or press, then pass through a rinsed paper filter to collect ~600 ml silt-free concentrate.</li>
+          </ol>
+          <p class="mt-3 text-xs text-stone-600">Tablespoon estimate assumes ~5.3 g per level US tbsp. Dry coffee absorbs roughly 2× its weight in water during cold immersion.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLD BREW RATIO & YIELD CHART -->
+    <section class="max-w-6xl mx-auto px-4 py-10 border-t border-stone-200">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Cold Brew Ratio Chart: Concentrate vs. Ready-to-Drink</h2>
+      <p class="mt-2 text-stone-600 max-w-3xl">
+        Standard coffee doses and realistic strained yields for popular home jars and pitchers. Because coarse grounds hold roughly <strong>2 ml of water per gram of dry coffee</strong>, strained liquid is always lower than the water you pour in.
+      </p>
+      <div class="mt-6 overflow-x-auto bg-white rounded-2xl border border-stone-200 shadow-sm">
+        <table class="w-full min-w-[640px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-stone-200 bg-stone-100/80 text-stone-700">
+              <th class="py-3.5 px-4 font-semibold">Container / Water Added</th>
+              <th class="py-3.5 px-4 font-semibold">1:5 Concentrate Coffee</th>
+              <th class="py-3.5 px-4 font-semibold">Strained 1:5 Yield</th>
+              <th class="py-3.5 px-4 font-semibold">1:10 Ready-to-Drink</th>
+              <th class="py-3.5 px-4 font-semibold">Strained 1:10 Yield</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 text-stone-700">
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Pint Mason Jar · 500 ml (16.9 oz)</td>
+              <td class="py-3 px-4">100 g (18.9 tbsp)</td>
+              <td class="py-3 px-4">~300 ml (10.1 fl oz)</td>
+              <td class="py-3 px-4">50 g (9.4 tbsp)</td>
+              <td class="py-3 px-4">~400 ml (13.5 fl oz)</td>
+            </tr>
+            <tr class="bg-amber-50/40">
+              <td class="py-3 px-4 font-medium text-stone-900">1L Pitcher / 8-Cup Press · 1,000 ml (34 oz)</td>
+              <td class="py-3 px-4">200 g (37.7 tbsp)</td>
+              <td class="py-3 px-4">~600 ml (20.3 fl oz)</td>
+              <td class="py-3 px-4">100 g (18.9 tbsp)</td>
+              <td class="py-3 px-4">~800 ml (27.1 fl oz)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Large Glass Carafe · 1,500 ml (50.7 oz)</td>
+              <td class="py-3 px-4">300 g (56.6 tbsp)</td>
+              <td class="py-3 px-4">~900 ml (30.4 fl oz)</td>
+              <td class="py-3 px-4">150 g (28.3 tbsp)</td>
+              <td class="py-3 px-4">~1,200 ml (40.6 fl oz)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-stone-900">Half-Gallon / Toddy · 1,900 ml (64 oz)</td>
+              <td class="py-3 px-4">380 g (71.7 tbsp)</td>
+              <td class="py-3 px-4">~1,140 ml (38.5 fl oz)</td>
+              <td class="py-3 px-4">190 g (35.8 tbsp)</td>
+              <td class="py-3 px-4">~1,520 ml (51.4 fl oz)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DILUTION GUIDE + STEEP RULES + TROUBLESHOOTING -->
+    <section class="max-w-6xl mx-auto px-4 py-10 border-t border-stone-200 space-y-10">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+          <h2 class="text-xl font-bold">1:4 vs 1:5 vs 1:10 — Cold Brew Concentrate &amp; Dilution Guide</h2>
+          <p class="mt-3 text-sm text-stone-700 leading-relaxed">
+            Most disappointing home cold brew happens when a recipe leaves out whether the steeped liquid is meant to be diluted or poured straight into a glass:
+          </p>
+          <ul class="mt-4 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <li><strong class="text-stone-900">1:4 Extra-Strong Concentrate:</strong> Built for iced lattes. Dilute <strong>1 part concentrate with 1.5 parts milk or oat milk</strong> so chocolatey roast notes cut cleanly through dairy without watering down the drink.</li>
+            <li><strong class="text-stone-900">1:5 Classic Barista Concentrate:</strong> Our bookstore café standard. It saves fridge space, stays sweet up to two weeks sealed, and dilutes cleanly at <strong>1:1 (equal parts concentrate and cold water, milk, or hot kettle water)</strong>.</li>
+            <li><strong class="text-stone-900">1:10 to 1:12 Ready-to-Drink (RTD):</strong> Extracts slightly more efficiently per gram of beans and needs zero mixing—just pour straight over ice on busy mornings.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+          <h2 class="text-xl font-bold">Countertop vs. Fridge Steeping &amp; Roast Selection</h2>
+          <ul class="mt-4 space-y-3 text-sm text-stone-700 leading-relaxed">
+            <li><strong class="text-stone-900">Room Temperature (65–72°F / 18–22°C):</strong> Steeping on the kitchen counter reaches syrupy sweetness in <strong>14–16 hours</strong>. Cold water extracts slowly enough without refrigeration, and warmer room temperatures pull rounder cocoa and caramel notes.</li>
+            <li><strong class="text-stone-900">Refrigerator Steep (38–42°F / 3–5°C):</strong> Chilled water slows diffusion, so extend your steep to <strong>18–20 hours</strong> to avoid thin, sour concentrate.</li>
+            <li><strong class="text-stone-900">Best Beans &amp; Grind:</strong> Washed or natural medium and medium-dark roasts shine brightest in cold immersion. Always grind <strong>extra-coarse</strong> (like cracked black peppercorns) so filtration stays fast and clean.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- BARISTA TROUBLESHOOTING -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <h2 class="text-2xl font-bold tracking-tight">Barista Cold Brew Troubleshooting: Fix Bitter, Weak, or Muddy Batches</h2>
+        <p class="mt-2 text-stone-600 text-sm sm:text-base max-w-3xl">
+          Cold water skips many sharp acids that hot water extracts, yet timing, grind dust, and trapped air pockets can still throw a batch off balance.
+        </p>
+        <div class="mt-5 grid md:grid-cols-3 gap-5 text-sm text-stone-700 leading-relaxed">
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <h3 class="font-bold text-stone-900 text-base">Woody, hollow, or bitter finish</h3>
+            <p class="mt-1.5">Steeping past 22–24 hours or using pre-ground drip coffee pulls dry, papery compounds. <strong>Fix:</strong> Cap room-temp steeps at 16 hours and grind whole beans extra-coarse.</p>
+          </div>
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <h3 class="font-bold text-stone-900 text-base">Weak or sour concentrate</h3>
+            <p class="mt-1.5">Cold fridge water slowed extraction, or CO₂ bubbles kept a dry crust floating above the water. <strong>Fix:</strong> Gently submerge the crust 30 minutes into the steep, or add 2–4 hours when steeping inside a cold fridge.</p>
+          </div>
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <h3 class="font-bold text-stone-900 text-base">Muddy silt &amp; stale day-4 flavor</h3>
+            <p class="mt-1.5">Metal mesh screens let microscopic coffee fines sit in the carafe and oxidize. <strong>Fix:</strong> Pour your strained batch once through a rinsed paper V60 or drip filter before chilling.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQS -->
+      <div class="max-w-3xl space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Cold Brew Ratio FAQs</h2>
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">What is the golden ratio for cold brew coffee concentrate?</h3>
+          <p class="mt-1.5 text-stone-700 leading-relaxed">
+            <strong>1:5 by weight (1 gram of extra-coarse coffee per 5 grams/ml of cold water)</strong> is the most reliable barista concentrate ratio. Once strained, dilute it <strong>1:1</strong> with cold water or milk over ice so your finished glass lands right around a balanced 1:10 drinking strength.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">How much coffee do I need for 1 liter (1L) of cold brew?</h3>
+          <p class="mt-1.5 text-stone-700 leading-relaxed">
+            For <strong>1,000 ml (1 liter)</strong> of water added, use <strong>200 grams of coffee (~37.7 level tablespoons)</strong> for a 1:5 concentrate—expect roughly <strong>600 ml</strong> of strained concentrate after the grounds retain 400 ml of water. For a 1:10 ready-to-drink pitcher, use <strong>100 grams (~18.9 tablespoons)</strong> for ~800 ml of finished coffee.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">Can I serve cold brew concentrate hot?</h3>
+          <p class="mt-1.5 text-stone-700 leading-relaxed">
+            Yes. Combine <strong>1 part 1:5 cold brew concentrate with 1 part freshly boiled water (195–205°F)</strong> in a preheated mug. You get a hot, sweet, low-acidity cup in ten seconds without turning on a brewer.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-stone-900">Can I steep cold brew in a French press or make iced coffee faster?</h3>
+          <p class="mt-1.5 text-stone-700 leading-relaxed">
+            A standard 34 oz (1 L) beaker works great for overnight cold steeping—check beaker capacities on our <a href="/french-press" class="font-semibold text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-900">French press coffee ratio calculator</a>. Forgot to steep last night? Switch to the 60/40 flash-chilled Japanese Iced preset on our <a href="/pour-over" class="font-semibold text-amber-800 underline decoration-amber-400 underline-offset-2 hover:text-amber-900">pour over coffee ratio calculator</a> to brew bright iced coffee in under three minutes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED BREW TOOLS & GUIDES -->
+    <section class="max-w-6xl mx-auto px-4 pb-14 border-t border-stone-200 pt-10">
+      <h2 class="text-2xl font-bold tracking-tight">Related Brew Tools &amp; Guides</h2>
+      <p class="mt-2 text-stone-600">Dialing in hot filter coffee, French press beakers, or spoon-only measurements?</p>
+      <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="/" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-amber-800 bg-amber-100 rounded-full px-2.5 py-0.5">All 7 Methods</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">Coffee to Water Ratio Calculator →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Switch between pour over, auto drip, French press, espresso, AeroPress, and cold brew.</p>
+        </a>
+        <a href="/pour-over" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-amber-800 bg-amber-100 rounded-full px-2.5 py-0.5">3-Min Iced Option</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">Pour Over &amp; Japanese Iced Calculator →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Need iced coffee right now? Use the 60% hot water / 40% ice V60 or Chemex flash-brew preset.</p>
+        </a>
+        <a href="/french-press" class="group block bg-white rounded-2xl border border-stone-200 p-5 shadow-sm hover:border-amber-500 transition">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wide text-stone-600 bg-stone-100 rounded-full px-2.5 py-0.5">Immersion Vessel</span>
+          <h3 class="mt-3 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition">French Press Coffee Ratio Calculator →</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Exact coarse doses for 3-cup, 4-cup, 8-cup (1 L), and 12-cup presses for hot or cold immersion.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white py-8 text-sm text-stone-600">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 MyCoffeeRatio · Made by a working barista</p>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/" class="hover:text-stone-900 transition">Calculator</a>
+        <a href="/pour-over" class="hover:text-stone-900 transition">Pour Over</a>
+        <a href="/french-press" class="hover:text-stone-900 transition">French Press</a>
+        <a href="/cold-brew" class="hover:text-stone-900 transition">Cold Brew</a>
+        <a href="/pour-over-tbsp" class="hover:text-stone-900 transition">Pour Over (Tbsp)</a>
+        <a href="/about" class="hover:text-stone-900 transition">About</a>
+        <a href="/privacy" class="hover:text-stone-900 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-stone-900 transition">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const G_PER_TBSP = 5.3;
+    const WATER_UNITS = { g: 1, l: 1000, oz: 29.5735, cup8: 236.588 };
+    const COFFEE_UNITS = { g: 1, tbsp: G_PER_TBSP };
+
+    const STYLES = [
+      { label: 'Extra-Strong 1:4', ratio: 4 },
+      { label: 'Concentrate 1:5', ratio: 5 },
+      { label: 'Smooth Conc. 1:6', ratio: 6 },
+      { label: 'Bold RTD 1:8', ratio: 8 },
+      { label: 'Ready-to-Drink 1:10', ratio: 10 },
+      { label: 'Light RTD 1:12', ratio: 12 }
+    ];
+
+    const BATCHES = [
+      { label: 'Mason Jar (500 ml)', waterG: 500 },
+      { label: '1 Liter Pitcher (1 L)', waterG: 1000 },
+      { label: 'Carafe (1.5 L)', waterG: 1500 },
+      { label: 'Half-Gallon / Toddy (1.9 L)', waterG: 1900 }
+    ];
+
+    const state = { styleIdx: 1, batchIdx: 1, ratio: 5, waterG: 1000, coffeeG: 200, anchor: 'water' };
+    const $ = id => document.getElementById(id);
+    const fmt = (n, d = 1) => {
+      if (!isFinite(n)) return '';
+      const s = n.toFixed(d);
+      return s.includes('.') ? s.replace(/\.?0+$/, '') : s;
+    };
+    const chipClass = active => 'px-3 py-2 rounded-lg text-sm font-medium border transition ' +
+      (active ? 'bg-amber-700 text-white border-amber-700' : 'bg-white text-stone-700 border-stone-300 hover:border-amber-500');
+
+    function renderChips() {
+      const st = $('styles');
+      st.innerHTML = '';
+      STYLES.forEach((s, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = s.label;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', idx === state.styleIdx);
+        b.className = chipClass(idx === state.styleIdx);
+        b.onclick = () => {
+          state.styleIdx = idx;
+          state.ratio = s.ratio;
+          renderChips();
+          update();
+        };
+        st.appendChild(b);
+      });
+
+      const ba = $('batches');
+      ba.innerHTML = '';
+      BATCHES.forEach((item, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = item.label;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', idx === state.batchIdx);
+        b.className = chipClass(idx === state.batchIdx);
+        b.onclick = () => {
+          state.batchIdx = idx;
+          state.waterG = item.waterG;
+          state.anchor = 'water';
+          renderChips();
+          update();
+        };
+        ba.appendChild(b);
+      });
+    }
+
+    function recalc() {
+      if (state.anchor === 'water') state.coffeeG = state.waterG / state.ratio;
+      else state.waterG = state.coffeeG * state.ratio;
+    }
+
+    function renderInputs(skip) {
+      const cu = COFFEE_UNITS[$('coffeeUnit').value];
+      const wuKey = $('waterUnit').value;
+      const wu = WATER_UNITS[wuKey];
+      if (skip !== 'coffee') $('coffee').value = fmt(state.coffeeG / cu, 1);
+      if (skip !== 'water') {
+        const decimals = (wuKey === 'l' || wuKey === 'cup8') ? 2 : (wuKey === 'g' ? 0 : 1);
+        $('water').value = fmt(state.waterG / wu, decimals);
+      }
+      if (skip !== 'ratio') $('ratio').value = fmt(state.ratio, 1);
+    }
+
+    function renderResult() {
+      if (!(state.coffeeG > 0) || !(state.waterG > 0) || !(state.ratio > 0)) {
+        $('resultBadge').textContent = 'Your cold brew batch';
+        $('resultMain').textContent = 'Enter an amount above';
+        $('resultSub').textContent = '';
+        $('yieldLine').textContent = '';
+        $('dilutionLine').textContent = '';
+        return;
+      }
+
+      const isConcentrate = state.ratio <= 7.5;
+      const c = fmt(state.coffeeG, 1);
+      const totalW = Math.round(state.waterG);
+      const tbsp = fmt(state.coffeeG / G_PER_TBSP, 1);
+      const liters = fmt(state.waterG / 1000, 2);
+      const oz = fmt(state.waterG / WATER_UNITS.oz, 1);
+
+      const absorbed = Math.round(state.coffeeG * 2);
+      const strainedMl = Math.max(0, Math.round(state.waterG - state.coffeeG * 2));
+      const strainedOz = fmt(strainedMl / WATER_UNITS.oz, 1);
+
+      $('resultBadge').textContent = isConcentrate ? 'Your cold brew concentrate batch' : 'Your ready-to-drink cold brew batch';
+      $('resultMain').textContent = `${c} g coffee + ${totalW} g cold water`;
+      $('resultSub').textContent = `≈ ${tbsp} tbsp coffee · ${liters} L (${oz} fl oz) water added · ratio 1:${fmt(state.ratio, 1)}`;
+      $('yieldLine').textContent = `Strained liquid yield: ≈ ${strainedMl} ml (${strainedOz} fl oz) after ~${absorbed} ml ground absorption`;
+
+      let dilNote;
+      if (state.ratio <= 4.5) {
+        const totalDrinkMl = strainedMl * 2.5;
+        const glasses = Math.max(1, Math.round((totalDrinkMl / 240) * 10) / 10);
+        dilNote = `Dilution: Mix 1 part concentrate + 1.5 parts water or milk (e.g., 100 ml concentrate + 150 ml milk over ice ≈ ${fmt(glasses, 1)} glasses).`;
+      } else if (state.ratio <= 6) {
+        const totalDrinkMl = strainedMl * 2;
+        const glasses = Math.max(1, Math.round((totalDrinkMl / 240) * 10) / 10);
+        dilNote = `Dilution: Mix 1:1 with water or milk (e.g., 120 ml concentrate + 120 ml milk over ice ≈ ${fmt(glasses, 1)} glasses).`;
+      } else if (state.ratio <= 7.5) {
+        const totalDrinkMl = strainedMl * 1.5;
+        const glasses = Math.max(1, Math.round((totalDrinkMl / 240) * 10) / 10);
+        dilNote = `Dilution: Mix 2 parts concentrate + 1 part cold water or milk (≈ ${fmt(glasses, 1)} glasses at 240 ml).`;
+      } else {
+        const glasses = Math.max(1, Math.round((strainedMl / 210) * 10) / 10);
+        dilNote = `Ready to drink: No water dilution needed — pour straight over ice (≈ ${fmt(glasses, 1)} glasses at ~7 fl oz each).`;
+      }
+      $('dilutionLine').textContent = dilNote;
+
+      $('cbShelf').textContent = isConcentrate ? 'Up to 14 days' : '7–10 days';
+      $('cbShelfHint').textContent = isConcentrate ? 'sealed jar, undiluted' : 'chilled in sealed carafe';
+      $('cbTime').textContent = state.ratio <= 6 ? '14–16 hours' : '12–15 hours';
+      $('cbTimeHint').textContent = state.ratio <= 6 ? '18–20 hrs if refrigerated' : '16–18 hrs if refrigerated';
+
+      const steps = [
+        `Combine: Add ${c} g extra-coarse coffee to your jar or pitcher and pour ${totalW} g cold filtered water over the grounds.`,
+        `Wet the crust (0:30): Stir gently, then press floating grounds down once after 30 minutes so the entire bed extracts evenly.`,
+        `Steep covered: Leave ${$('cbTime').textContent} on a cool counter (or ${$('cbTimeHint').textContent.replace(' if refrigerated', '')} in the fridge) out of direct sunlight.`,
+        `Double-strain: Pour through a mesh sieve or press, then pass through a rinsed paper filter to collect ~${strainedMl} ml silt-free ${isConcentrate ? 'concentrate' : 'cold brew'}.`
+      ];
+
+      const ol = $('cbSteps');
+      ol.innerHTML = '';
+      steps.forEach(t => {
+        const li = document.createElement('li');
+        const idx = t.indexOf(': ');
+        if (idx > -1) {
+          const strong = document.createElement('strong');
+          strong.textContent = t.slice(0, idx + 1);
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(t.slice(idx + 1)));
+        } else {
+          li.textContent = t;
+        }
+        ol.appendChild(li);
+      });
+    }
+
+    function update(skip) { recalc(); renderInputs(skip); renderResult(); }
+
+    $('ratio').addEventListener('input', () => {
+      const v = parseFloat($('ratio').value);
+      state.ratio = v > 0 ? v : NaN;
+      state.styleIdx = STYLES.findIndex(s => s.ratio === v);
+      renderChips();
+      update('ratio');
+    });
+    $('coffee').addEventListener('input', () => {
+      state.anchor = 'coffee';
+      state.coffeeG = parseFloat($('coffee').value) * COFFEE_UNITS[$('coffeeUnit').value];
+      state.batchIdx = -1;
+      renderChips();
+      update('coffee');
+    });
+    $('water').addEventListener('input', () => {
+      state.anchor = 'water';
+      state.waterG = parseFloat($('water').value) * WATER_UNITS[$('waterUnit').value];
+      state.batchIdx = BATCHES.findIndex(b => Math.abs(b.waterG - state.waterG) < 1);
+      renderChips();
+      update('water');
+    });
+    $('coffeeUnit').addEventListener('change', () => renderInputs());
+    $('waterUnit').addEventListener('change', () => renderInputs());
+
+    renderChips();
+    update();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "28c4059f60374cda95396d807da7492e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
