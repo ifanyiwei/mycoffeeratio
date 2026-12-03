@@ -46,21 +46,28 @@
   }
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
 <body class="bg-stone-50 text-stone-900 antialiased flex flex-col min-h-screen">
 
   <header class="border-b border-stone-200 bg-white/90 backdrop-blur-sm sticky top-0 z-20">
-    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
       <a href="/" class="font-bold text-base sm:text-lg tracking-tight shrink-0">☕ MyCoffeeRatio</a>
-      <nav aria-label="Main navigation" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-stone-600 whitespace-nowrap">
-        <a href="/" class="py-2 inline-block hover:text-amber-800 transition">Calculator</a>
-        <a href="/pour-over" class="py-2 inline-block hover:text-amber-800 transition">Pour Over</a>
-        <a href="/french-press" class="hidden sm:inline-block py-2 hover:text-amber-800 transition">French Press</a>
-        <a href="/cold-brew" class="hidden sm:inline-block py-2 hover:text-amber-800 transition">Cold Brew</a>
-        <a href="/espresso" class="hidden sm:inline-block py-2 hover:text-amber-800 transition">Espresso</a>
-        <a href="/about" class="hidden lg:inline-block py-2 hover:text-amber-800 transition">About</a>
-        <a href="/contact" class="py-2 inline-block text-amber-800 font-semibold">Contact</a>
-      </nav>
+      <div class="relative min-w-0 flex-1 flex justify-end">
+        <nav aria-label="Main navigation" class="no-scrollbar min-w-0 max-w-full flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-stone-600 whitespace-nowrap overflow-x-auto overscroll-x-contain pr-6 lg:pr-0">
+          <a href="/" class="py-2 shrink-0 hover:text-amber-800 transition">Calculator</a>
+          <a href="/pour-over" class="py-2 shrink-0 hover:text-amber-800 transition">Pour Over</a>
+          <a href="/french-press" class="py-2 shrink-0 hover:text-amber-800 transition">French Press</a>
+          <a href="/cold-brew" class="py-2 shrink-0 hover:text-amber-800 transition">Cold Brew</a>
+          <a href="/espresso" class="py-2 shrink-0 hover:text-amber-800 transition">Espresso</a>
+          <a href="/about" class="py-2 shrink-0 hover:text-amber-800 transition">About</a>
+          <a href="/contact" class="py-2 shrink-0 text-amber-800 font-semibold" aria-current="page">Contact</a>
+        </nav>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-white via-white/80 to-transparent lg:hidden"></div>
+      </div>
     </div>
   </header>
 
@@ -140,6 +147,14 @@
         setTimeout(() => { btn.textContent = 'Copy email'; }, 2000);
       });
     });
+
+    if (document.querySelector) {
+      const navEl = document.querySelector('header nav');
+      const activeEl = navEl && navEl.querySelector('[aria-current="page"]');
+      if (navEl && activeEl && navEl.scrollWidth > navEl.clientWidth) {
+        navEl.scrollLeft = Math.max(0, activeEl.getBoundingClientRect().left - navEl.getBoundingClientRect().left + navEl.scrollLeft - (navEl.clientWidth - activeEl.clientWidth) / 2);
+      }
+    }
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "28c4059f60374cda95396d807da7492e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
